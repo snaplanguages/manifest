@@ -474,7 +474,60 @@
           </div>
         </div>
       </div>
+<!-- THÊM VÀO TRONG #screen-manifest, NGAY TRÊN #manifestPlayerCard -->
+<div class="soft-card soundscape-card" id="soundscapeCard">
+  <div class="card-head">
+    <div>
+      <span class="badge-soft">🎀 Lumi Soundscape</span>
+      <h3 class="script-subheading mt-4">🎶 Thư viện nhạc nền & Tần số</h3>
+    </div>
+    <div class="wave-bars" id="ssWaveBars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
 
+  <div class="notice-box mt-8">
+    <strong>Lưu ý phát nền:</strong> Nhạc nền Web Audio / MP3 có thể tự tiếp tục khi chuyển tab trong app. Trên iPhone/Android, trình duyệt có thể tạm dừng khi khóa màn hình hoặc đóng hẳn ứng dụng (PWA). Chỉ bắt đầu phát sau khi bạn chạm nút.
+  </div>
+
+  <!-- Thanh điều khiển Soundscape -->
+  <div class="ss-controls mt-12">
+    <div class="row-between">
+      <div class="ss-now-playing">
+        <strong id="ssCurrentName">Chưa chọn âm thanh</strong>
+        <small id="ssCurrentStatus" class="muted-sm">Chạm một bản bên dưới để phát ♡</small>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" id="btnSsPlayPause" type="button">▶ Phát</button>
+        <button class="btn btn-soft btn-sm" id="btnSsStop" type="button">⏹ Dừng</button>
+        <button class="btn btn-soft btn-sm" id="btnSsLoop" type="button" title="Lặp vô hạn">🔁 Lặp</button>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-10">
+      <div>
+        <label class="field-label">Âm lượng nhạc nền: <span id="ssVolVal">25%</span></label>
+        <input type="range" id="ssVolSlider" min="0" max="1" step="0.02" value="0.25" />
+      </div>
+      <div>
+        <label class="field-label" for="ssTimerSelect">Hẹn giờ tắt:</label>
+        <select class="input-box" id="ssTimerSelect">
+          <option value="0">Không hẹn giờ</option>
+          <option value="5">5 phút</option>
+          <option value="10">10 phút</option>
+          <option value="15">15 phút</option>
+          <option value="20">20 phút</option>
+          <option value="30">30 phút</option>
+          <option value="60">60 phút</option>
+        </select>
+        <small id="ssTimerStatus" class="muted-sm"></small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lưới 10 bản nhạc mặc định -->
+  <div class="ss-grid mt-12" id="soundscapeGrid"></div>
+</div>
       <!-- Cài đặt thành App Lumi -->
       <div class="soft-card">
         <h3 class="script-subheading">📲 Cài Lumi lên điện thoại / máy tính</h3>
@@ -506,17 +559,22 @@
     </section>
   </main>
 
-  <!-- MINI PLAYER THU GỌN (HIỆN TRÊN MỌI TAB KHI ĐANG PHÁT) -->
-  <div class="mini-player" id="miniPlayer" hidden>
-    <div class="mini-player-info">
-      <strong id="miniPlayerTitle">Manifest</strong>
-      <small id="miniPlayerTime">00:00</small>
+  <!-- MINI PLAYER THU GỌN (HIỆN TRÊN MỌI TAB KHI ĐANG PHÁT MANIFEST HOẶC SOUNDSCAPE) -->
+<div class="mini-player" id="miniPlayer" hidden>
+  <div class="mini-player-left">
+    <div class="wave-bars mini" id="miniWaveBars" aria-hidden="true">
+      <span></span><span></span><span></span>
     </div>
-    <div class="mini-player-actions">
-      <button class="icon-btn-lg" id="btnMiniPause" type="button" aria-label="Tạm dừng hoặc Tiếp tục">⏸</button>
-      <button class="icon-btn-lg" id="btnMiniStop" type="button" aria-label="Dừng phát">⏹</button>
+    <div class="mini-player-info">
+      <strong id="miniPlayerTitle">Lumi Soundscape</strong>
+      <small id="miniPlayerTime">Đang phát</small>
     </div>
   </div>
+  <div class="mini-player-actions">
+    <button class="icon-btn-lg" id="btnMiniPause" type="button" aria-label="Tạm dừng hoặc Tiếp tục">⏸</button>
+    <button class="icon-btn-lg" id="btnMiniStop" type="button" aria-label="Dừng phát">⏹</button>
+  </div>
+</div>
 
   <!-- CỤM 4 NÚT TRÒN GÓC PHẢI DƯỚI (CÓ THỂ THU GỌN) -->
   <div class="fab-dock" id="fabDock" aria-label="Thao tác nhanh">
@@ -602,6 +660,7 @@
 
   <script src="./js/db.js"></script>
   <script src="./js/state.js"></script>
+  <script src="./js/soundscape.js"></script>
   <script src="./js/player.js"></script>
   <script src="./js/app.js"></script>
 </body>
