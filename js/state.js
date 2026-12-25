@@ -64,6 +64,13 @@ const DEFAULT_STATE = {
     nightManifestId: 'mf_default_1',
     nightTime: '22:00'
   },
+  // Thêm vào trong đối tượng DEFAULT_STATE (ngay dưới smallWins: []):
+  soundscape: {
+    lastTrackId: 'freq-432',
+    favorites: ['freq-432', 'freq-528'],
+    volume: 0.25,
+    loop: true
+  },
   activeBoardId: 'board_2027',
   boards: [
     {
