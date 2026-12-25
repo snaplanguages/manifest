@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumi-manifest-studio-v1.0.0'; 
+const CACHE_NAME = 'lumi-manifest-studio-v1.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,10 +6,10 @@ const CORE_ASSETS = [
   './css/style.css',
   './js/db.js',
   './js/state.js',
+  './js/soundscape.js',
   './js/player.js',
   './js/app.js'
 ];
-
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
