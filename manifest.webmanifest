@@ -1,0 +1,25 @@
+{
+  "name": "Lumi – My 2027 Manifest Studio",
+  "short_name": "Lumi",
+  "description": "My 2027 Manifest Studio – Vision Board, Affirmation, Journal & Manifest Player cá nhân miễn phí.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff9f5",
+  "theme_color": "#ffd6e4",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
