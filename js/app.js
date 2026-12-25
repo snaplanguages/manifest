@@ -425,7 +425,165 @@
       r.classList.toggle('playing', info.isPlaying && Number(r.dataset.index) === info.currentIndex);
     });
   });
+// Ensure soundscape state exists for migrated users
+  if (!state.soundscape) {
+    state.soundscape = { lastTrackId: 'freq-432', favorites: ['freq-432', 'freq-528'], volume: 0.25, loop: true };
+  }
 
+  let manifestStatus = { isPlaying: false, isPaused: false, title: '', timeText: '' };
+  let ssStatus = { track: null, isPlaying: false, isPaused: false, isLoop: true, volume: 0.25, sleepTimeText: '' };
+
+  function syncMiniPlayer() {
+    const activeMf = manifestStatus.isPlaying;
+    const activeSs = ssStatus.isPlaying;
+    $('miniPlayer').hidden = !(activeMf || activeSs);
+
+    const isPausedBoth = activeMf ? manifestStatus.isPaused : ssStatus.isPaused;
+    $('miniWaveBars').classList.toggle('active', (activeMf || activeSs) && !isPausedBoth);
+    $('btnMiniPause').textContent = isPausedBoth ? '▶' : '⏸';
+
+    if (activeMf && activeSs) {
+      $('miniPlayerTitle').textContent = `${manifestStatus.title} · ${ssStatus.track.name}`;
+      $('miniPlayerTime').textContent = ssStatus.sleepTimeText
+        ? `Manifest ${manifestStatus.timeText} · Tắt nhạc ${ssStatus.sleepTimeText}`
+        : `Manifest ${manifestStatus.timeText}`;
+    } else if (activeMf) {
+      $('miniPlayerTitle').textContent = manifestStatus.title;
+      $('miniPlayerTime').textContent = manifestStatus.timeText;
+    } else if (activeSs) {
+      $('miniPlayerTitle').textContent = `Soundscape · ${ssStatus.track.name}`;
+      $('miniPlayerTime').textContent = ssStatus.sleepTimeText ? `Tắt sau ${ssStatus.sleepTimeText}` : (ssStatus.isPaused ? 'Tạm dừng' : 'Đang phát');
+    }
+  }
+
+  function renderSoundscape() {
+    const grid = $('soundscapeGrid');
+    if (!grid) return;
+    const favs = new Set(state.soundscape.favorites || []);
+    grid.innerHTML = '';
+
+    LumiSoundscape.LIBRARY.forEach((t) => {
+      const isCur = ssStatus.track && ssStatus.track.id === t.id;
+      const isPlay = isCur && ssStatus.isPlaying && !ssStatus.isPaused;
+      const card = document.createElement('div');
+      card.className = 'ss-item' + (isCur && ssStatus.isPlaying ? ' playing' : '');
+      card.innerHTML = `
+        <div class="ss-cover-wrap">
+          <img src="${t.cover}" alt="${escapeHtml(t.name)}" loading="lazy" />
+          <button type="button" class="ss-fav-btn" title="Yêu thích">${favs.has(t.id) ? '❤️' : '🤍'}</button>
+          <span class="ss-badge">${t.badge}</span>
+        </div>
+        <div class="ss-title">${escapeHtml(t.name)}</div>
+        <div class="ss-sub">${escapeHtml(t.subtitle)}</div>
+        <button type="button" class="ss-play-btn">${isPlay ? '⏸ Tạm dừng' : '▶ Nghe thử'}</button>
+      `;
+      card.querySelector('.ss-fav-btn').onclick = (e) => {
+        e.stopPropagation();
+        if (favs.has(t.id)) state.soundscape.favorites = state.soundscape.favorites.filter((x) => x !== t.id);
+        else state.soundscape.favorites.push(t.id);
+        scheduleSave();
+        renderSoundscape();
+      };
+      card.querySelector('.ss-play-btn').onclick = () => {
+        state.soundscape.lastTrackId = t.id;
+        scheduleSave();
+        if (isPlay) LumiSoundscape.pause();
+        else if (isCur && ssStatus.isPaused) LumiSoundscape.resume();
+        else LumiSoundscape.play(t.id);
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  LumiSoundscape.setCallbacks({
+    update: (info) => {
+      ssStatus = info;
+      $('ssWaveBars').classList.toggle('active', info.isPlaying && !info.isPaused);
+      $('ssCurrentName').textContent = info.track ? info.track.name : 'Chưa chọn âm thanh';
+      $('ssCurrentStatus').textContent = info.isPlaying
+        ? (info.isPaused ? 'Đã tạm dừng' : 'Đang phát nền ♡')
+        : 'Chạm một bản bên dưới để phát';
+      $('btnSsPlayPause').textContent = info.isPlaying && !info.isPaused ? '⏸ Tạm dừng' : '▶ Phát';
+      $('btnSsLoop').classList.toggle('btn-primary', info.isLoop);
+      $('ssTimerStatus').textContent = info.sleepTimeText ? `Sẽ tự tắt sau ${info.sleepTimeText}` : '';
+      renderSoundscape();
+      syncMiniPlayer();
+    },
+    error: (msg) => showToast(msg)
+  });
+
+  // Đồng bộ giá trị âm lượng & lặp đã lưu
+  LumiSoundscape.setVolume(state.soundscape.volume ?? 0.25);
+  LumiSoundscape.setLoop(state.soundscape.loop ?? true);
+  $('ssVolSlider').value = state.soundscape.volume ?? 0.25;
+  $('ssVolVal').textContent = Math.round((state.soundscape.volume ?? 0.25) * 100) + '%';
+  $('ssVolSlider').oninput = (e) => {
+    const v = Number(e.target.value);
+    state.soundscape.volume = v;
+    $('ssVolVal').textContent = Math.round(v * 100) + '%';
+    LumiSoundscape.setVolume(v);
+    scheduleSave();
+  };
+  $('btnSsPlayPause').onclick = () => {
+    const st = LumiSoundscape.getState();
+    if (st.isPlaying && !st.isPaused) LumiSoundscape.pause();
+    else if (st.isPlaying && st.isPaused) LumiSoundscape.resume();
+    else LumiSoundscape.play(state.soundscape.lastTrackId || 'freq-432');
+  };
+  $('btnSsStop').onclick = () => LumiSoundscape.stop();
+  $('btnSsLoop').onclick = () => {
+    const next = !LumiSoundscape.getState().isLoop;
+    state.soundscape.loop = next;
+    LumiSoundscape.setLoop(next);
+    scheduleSave();
+  };
+  $('ssTimerSelect').onchange = (e) => {
+    LumiSoundscape.setSleepTimer(Number(e.target.value));
+    if (Number(e.target.value) > 0) showToast(`Hẹn giờ tắt sau ${e.target.value} phút`);
+  };
+
+  // Khi người dùng tải nhạc cá nhân lên, vẫn giữ hoạt động như tùy chọn bổ sung
+  $('bgAudioUpload').onchange = (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    if (!f.type.startsWith('audio/')) return showToast('Vui lòng chọn file âm thanh');
+    const url = URL.createObjectURL(f);
+    const custom = LumiSoundscape.setCustomTrack(f.name, url);
+    state.soundscape.lastTrackId = 'custom';
+    $('bgAudioName').textContent = 'Đã tải: ' + f.name;
+    LumiSoundscape.play(custom);
+    showToast('Đã phát nhạc nền cá nhân ♡');
+  };
+
+  // Cập nhật callback ManifestPlayer để đồng bộ Mini Player
+  ManifestPlayer.setCallback((info) => {
+    manifestStatus = info;
+    $('playerProgressBar').style.width = `${info.progressPct}%`;
+    $('playerCurrentLine').textContent = info.currentLine;
+    $('playerTimeLeft').textContent = info.timeText;
+    document.querySelectorAll('#manifestLinesEditor .line-row').forEach((r) => {
+      r.classList.toggle('playing', info.isPlaying && Number(r.dataset.index) === info.currentIndex);
+    });
+    syncMiniPlayer();
+  });
+
+  // Cập nhật nút Mini Player điều khiển cả 2
+  $('btnMiniPause').onclick = () => {
+    const mf = manifestStatus.isPlaying;
+    const ss = ssStatus.isPlaying;
+    const isPausedBoth = mf ? manifestStatus.isPaused : ssStatus.isPaused;
+    if (isPausedBoth) {
+      if (mf) ManifestPlayer.resume();
+      if (ss) LumiSoundscape.resume();
+    } else {
+      if (mf) ManifestPlayer.pause();
+      if (ss) LumiSoundscape.pause();
+    }
+  };
+  $('btnMiniStop').onclick = () => {
+    ManifestPlayer.stop();
+    LumiSoundscape.stop();
+  };
   // Modals helpers
   function openPhotoModal(type, id, url, caption) {
     photoTarget = { type, id };
