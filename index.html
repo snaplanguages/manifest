@@ -9,632 +9,195 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Lumi" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#FFF7FA" id="metaThemeColor" />
+  <meta name="theme-color" content="#ffd6e4" id="metaThemeColor" />
 
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
 
+  <!-- Fonts hỗ trợ dấu tiếng Việt -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body data-theme="pink" data-script-font="Dancing Script">
   <canvas id="confetti-canvas"></canvas>
 
-  <div class="app-shell">
-    <!-- SIDEBAR (Tablet/Desktop >= 960px) -->
-    <aside class="app-sidebar" aria-label="Điều hướng máy tính">
-      <div class="sidebar-brand">
-        <span class="brand-mark">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
-        </span>
-        <div>
-          <strong class="brand-name">Lumi</strong>
-          <small class="brand-sub">Manifest Studio</small>
+  <!-- THANH TRẠNG THÁI TRÊN CÙNG -->
+  <header class="app-topbar">
+    <button class="user-pill" id="btnEditName" type="button" aria-label="Sửa tên người dùng">
+      <span class="brand-dot">✨</span>
+      <span id="topGreeting">Lumi · Chào bạn yêu</span>
+    </button>
+    <div class="save-badge" id="saveStatus" aria-live="polite">Đã lưu</div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH (5 MÀN HÌNH RIÊNG BIỆT) -->
+  <main class="app-main">
+    <!-- TAB 1: HOME -->
+    <section class="screen active" id="screen-home" aria-label="Trang chủ">
+      <div class="hero-card">
+        <span class="floating-sticker fs-1">🎀</span>
+        <span class="floating-sticker fs-2">🌷</span>
+        <div class="hero-badge" id="heroBadgeName">My 2027 Manifest Studio</div>
+        <h1 class="script-heading" id="homeGreetingTitle">Chào bạn yêu ♡</h1>
+        <p class="hero-subtitle">2027 – The year I grow gently and become my best self.</p>
+
+        <div class="countdown-card">
+          <div class="label-sm" id="countdownLabel">⏳ Đếm ngược đến 01/01/2027</div>
+          <div class="countdown-grid" id="countdownDisplay"></div>
+        </div>
+
+        <div class="overall-progress-wrap">
+          <span class="progress-text">🌟 Tiến độ 2027</span>
+          <div class="progress-track"><div class="progress-fill" id="overallProgressBar"></div></div>
+          <span class="progress-text" id="overallProgressText">0% (0/0)</span>
         </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <button class="nav-tab-btn active" data-screen="screen-home" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-          <span>Home</span>
-        </button>
-        <button class="nav-tab-btn" data-screen="screen-boards" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
-          <span>Boards</span>
-        </button>
-        <button class="nav-tab-btn" data-screen="screen-manifest" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7L19 15z"/></svg>
-          <span>Manifest</span>
-        </button>
-        <button class="nav-tab-btn" data-screen="screen-journal" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>Journal</span>
-        </button>
-        <button class="nav-tab-btn" data-screen="screen-more" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>More</span>
-        </button>
-      </nav>
-    </aside>
+      <!-- Daily Affirmation & Streak nhẹ nhàng -->
+      <div class="grid-2">
+        <div class="soft-card">
+          <div class="label-sm">🌸 Daily Affirmation</div>
+          <p class="affirmation-quote" id="dailyAffirmationText"></p>
+          <button class="btn btn-soft btn-sm" id="btnNewAffirmation" type="button">🔁 Đổi câu khác</button>
+        </div>
 
-    <!-- CONTENT WRAP -->
-    <div class="app-content-wrap">
-      <!-- HEADER NHỎ GỌN -->
-      <header class="app-topbar">
-        <button class="user-profile-btn" id="btnEditName" type="button" aria-label="Chỉnh sửa hồ sơ">
-          <span class="avatar-circle" id="userAvatar">L</span>
-          <span class="user-meta">
-            <strong class="brand-inline">Lumi</strong>
-            <small id="topGreeting">Chào bạn yêu</small>
-          </span>
-        </button>
-        <div class="save-badge" id="saveStatus" aria-live="polite">Đã lưu</div>
-      </header>
-
-      <main class="app-main">
-        <!-- ==================== TAB 1: HOME ==================== -->
-        <section class="screen active" id="screen-home" aria-label="Trang chủ">
-          <!-- Hero Card -->
-          <div class="hero-card">
-            <svg class="hero-ornament hero-ornament-tl" width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M32 10l4.5 14.5L51 29l-14.5 4.5L32 48l-4.5-14.5L13 29l14.5-4.5L32 10z"/></svg>
-            <svg class="hero-ornament hero-ornament-br" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="32" cy="32" r="10"/><path d="M32 8c6 6 6 14 0 24M32 56c-6-6-6-14 0-24M8 32c6-6 14-6 24 0M56 32c-6 6-14 6-24 0"/></svg>
-
-            <span class="eyebrow" id="heroBadgeName">My 2027 Manifest Studio</span>
-            <h1 class="hero-title" id="homeGreetingTitle">Chào bạn yêu</h1>
-            <p class="hero-subtitle">Năm 2027 · Dịu dàng phát triển theo nhịp riêng của bạn.</p>
-
-            <div class="countdown-inline">
-              <span class="label-sm" id="countdownLabel">Đếm ngược đến 01/01/2027</span>
-              <div class="countdown-grid" id="countdownDisplay"></div>
-            </div>
+        <div class="soft-card">
+          <div class="label-sm">🕊️ Streak nhẹ nhàng</div>
+          <div class="streak-row">
+            <div><strong id="streakDays">0</strong><small>ngày liên tiếp</small></div>
+            <div><strong id="totalSessions">0</strong><small>tổng buổi nghe/viết</small></div>
           </div>
-
-          <!-- Daily Affirmation Card -->
-          <div class="card affirmation-card">
-            <div class="card-head">
-              <span class="label-sm">Daily Affirmation</span>
-              <div class="icon-group">
-                <button class="icon-circle-btn" id="btnSpeakAffirmation" type="button" title="Nghe câu affirmation" aria-label="Nghe câu affirmation">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                </button>
-                <button class="icon-circle-btn" id="btnNewAffirmation" type="button" title="Đổi câu khác" aria-label="Đổi câu affirmation">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
-                </button>
-              </div>
-            </div>
-            <p class="affirmation-quote" id="dailyAffirmationText"></p>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="card progress-card">
-            <div class="row-between">
-              <span class="label-sm">Tiến độ mục tiêu 2027</span>
-              <span class="progress-text" id="overallProgressText">0% (0/0)</span>
-            </div>
-            <div class="progress-track mt-8"><div class="progress-fill" id="overallProgressBar"></div></div>
-            <div class="streak-inline mt-12">
-              <span class="muted-sm"><strong id="streakDays">0</strong> ngày liên tiếp · <strong id="totalSessions">0</strong> buổi thực hành</span>
-              <button class="btn btn-soft btn-sm" id="btnCheckInToday" type="button">Ghi nhận hôm nay</button>
-            </div>
-          </div>
-
-          <!-- Morning & Night Ritual -->
-          <div class="section-block">
-            <div class="section-head">
-              <h2 class="section-title">Rituals hằng ngày</h2>
-              <button class="text-btn" id="btnOpenRoutineModal" type="button">Cài đặt</button>
-            </div>
-            <div class="grid-2">
-              <button class="ritual-card" id="btnPlayMorning" type="button">
-                <span class="ritual-icon morning">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-                </span>
-                <div class="ritual-copy">
-                  <strong>Morning Ritual</strong>
-                  <small id="morningSummary">Chưa chọn manifest</small>
-                </div>
-                <span class="ritual-play">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                </span>
-              </button>
-
-              <button class="ritual-card" id="btnPlayNight" type="button">
-                <span class="ritual-icon night">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </span>
-                <div class="ritual-copy">
-                  <strong>Night Ritual</strong>
-                  <small id="nightSummary">Chưa chọn manifest</small>
-                </div>
-                <span class="ritual-play">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Mood Check-in -->
-          <div class="card">
-            <div class="row-between">
-              <span class="label-sm">Mood Check-in</span>
-              <small id="moodNote" class="muted-sm">Chọn cảm xúc của bạn</small>
-            </div>
-            <div class="mood-list mt-10" id="moodList">
-              <button class="mood-btn" data-mood="🥰" type="button" title="Hạnh phúc"><span>🥰</span><small>Hạnh phúc</small></button>
-              <button class="mood-btn" data-mood="😌" type="button" title="Bình yên"><span>😌</span><small>Bình yên</small></button>
-              <button class="mood-btn" data-mood="🤩" type="button" title="Hào hứng"><span>🤩</span><small>Hào hứng</small></button>
-              <button class="mood-btn" data-mood="🥹" type="button" title="Xúc động"><span>🥹</span><small>Xúc động</small></button>
-              <button class="mood-btn" data-mood="😴" type="button" title="Cần nghỉ"><span>😴</span><small>Cần nghỉ</small></button>
-            </div>
-          </div>
-
-          <!-- Quick Tools -->
-          <div class="section-block">
-            <h2 class="section-title mb-10">Quick Tools</h2>
-            <div class="grid-3">
-              <div class="card tool-card">
-                <span class="label-sm">Focus Timer</span>
-                <div class="pomo-time" id="pomoDisplay">25:00</div>
-                <div class="row-center">
-                  <button class="btn btn-primary btn-sm" id="btnPomoStart" type="button">Bắt đầu</button>
-                  <button class="btn btn-soft btn-sm" id="btnPomoReset" type="button">Đặt lại</button>
-                </div>
-              </div>
-
-              <div class="card tool-card">
-                <span class="label-sm">Thông điệp 2027</span>
-                <p class="fortune-text" id="fortuneText">Chạm để rút lời nhắn dịu dàng hôm nay.</p>
-                <button class="btn btn-soft btn-sm" id="btnDrawFortune" type="button">Rút thông điệp</button>
-              </div>
-
-              <div class="card tool-card">
-                <span class="label-sm">My 2027 Word</span>
-                <div class="word-display" id="wordDisplay">Bloom</div>
-                <input type="text" class="input-pill" id="wordInput" maxlength="24" placeholder="Từ khóa của bạn..." />
-                <div class="word-chips">
-                  <button class="chip" data-word="Growth" type="button">Growth</button>
-                  <button class="chip" data-word="Healing" type="button">Healing</button>
-                  <button class="chip" data-word="Bloom" type="button">Bloom</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 2: BOARDS ==================== -->
-        <section class="screen" id="screen-boards" aria-label="Vision Boards">
-          <div class="screen-header">
-            <div>
-              <span class="eyebrow">Digital Scrapbook</span>
-              <h2 class="page-title">Vision Boards</h2>
-            </div>
-            <button class="btn btn-primary btn-sm" id="btnCreateBoard" type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              Board mới
-            </button>
-          </div>
-
-          <div class="board-switcher" id="boardSwitcher"></div>
-          <div class="board-toolbar" id="boardToolbar"></div>
-          <div id="boardsEmptyState" class="empty-state" hidden>
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
-            <strong>Chưa có Vision Board nào</strong>
-            <p class="muted-sm">Hãy tạo bảng đầu tiên để lưu giữ những ước mơ và hình ảnh truyền cảm hứng cho năm 2027.</p>
-            <button class="btn btn-primary btn-sm" id="btnCreateBoardEmpty" type="button">Tạo board đầu tiên</button>
-          </div>
-
-          <div id="biggestDreamMount"></div>
-          <div class="board-grid" id="boardGrid"></div>
-        </section>
-
-        <!-- ==================== TAB 3: MANIFEST STUDIO ==================== -->
-        <section class="screen" id="screen-manifest" aria-label="Manifest Studio">
-          <div class="screen-header">
-            <div>
-              <span class="eyebrow">Write & Listen</span>
-              <h2 class="page-title">Manifest Studio</h2>
-            </div>
-            <button class="btn btn-primary btn-sm" id="btnNewManifest" type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              Tạo manifest
-            </button>
-          </div>
-
-          <!-- Search + Horizontal Topic Chips -->
-          <div class="search-row">
-            <input type="search" class="input-box" id="manifestSearch" placeholder="Tìm theo tên, chủ đề, nội dung..." />
-            <button class="btn btn-soft btn-sm" id="btnFilterFav" type="button">Yêu thích</button>
-          </div>
-          <div class="chips-scroll" id="manifestTopicChips">
-            <button class="chip active" data-filter="all" type="button">Tất cả</button>
-            <button class="chip" data-filter="bản thân" type="button">Bản thân</button>
-            <button class="chip" data-filter="học tập" type="button">Học tập</button>
-            <button class="chip" data-filter="công việc" type="button">Công việc</button>
-            <button class="chip" data-filter="tài chính" type="button">Tài chính</button>
-            <button class="chip" data-filter="tình yêu" type="button">Tình yêu</button>
-            <button class="chip" data-filter="gia đình" type="button">Gia đình</button>
-            <button class="chip" data-filter="sức khỏe" type="button">Sức khỏe</button>
-            <button class="chip" data-filter="du lịch" type="button">Du lịch</button>
-            <button class="chip" data-filter="lối sống" type="button">Lối sống</button>
-            <button class="chip" data-filter="phát triển nội tâm" type="button">Nội tâm</button>
-          </div>
-          <select class="sr-only" id="manifestTopicFilter" aria-label="Lọc theo chủ đề">
-            <option value="all">Tất cả</option>
-            <option value="bản thân">bản thân</option>
-            <option value="học tập">học tập</option>
-            <option value="công việc">công việc</option>
-            <option value="tài chính">tài chính</option>
-            <option value="tình yêu">tình yêu</option>
-            <option value="gia đình">gia đình</option>
-            <option value="sức khỏe">sức khỏe</option>
-            <option value="du lịch">du lịch</option>
-            <option value="lối sống">lối sống</option>
-            <option value="phát triển nội tâm">phát triển nội tâm</option>
-          </select>
-
-          <div class="manifest-list mt-12" id="manifestList"></div>
-
-          <!-- AUDIO PLAYER CAO CẤP -->
-          <div class="card player-card" id="manifestPlayerCard">
-            <div class="player-artwork">
-              <div class="artwork-ring">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
-              </div>
-            </div>
-            <div class="player-meta">
-              <span class="label-sm">Manifest Player</span>
-              <h3 class="player-title" id="playerActiveTitle">Chưa chọn bản</h3>
-              <p class="player-line" id="playerCurrentLine">Sẵn sàng phát</p>
-            </div>
-
-            <div class="player-progress-wrap">
-              <div class="progress-track"><div class="progress-fill" id="playerProgressBar"></div></div>
-              <div class="row-between muted-sm mt-4">
-                <span>Thời gian còn lại</span>
-                <span id="playerTimeLeft">10:00</span>
-              </div>
-            </div>
-
-            <div class="player-controls">
-              <button class="icon-circle-btn" id="btnPlayerPrev" type="button" title="Câu trước" aria-label="Câu trước">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
-              </button>
-              <button class="play-main-btn" id="btnPlayerPlay" type="button" title="Phát" aria-label="Phát">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              </button>
-              <button class="icon-circle-btn" id="btnPlayerPause" type="button" title="Tạm dừng" aria-label="Tạm dừng">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
-              </button>
-              <button class="icon-circle-btn" id="btnPlayerNext" type="button" title="Câu tiếp" aria-label="Câu tiếp">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
-              </button>
-              <button class="icon-circle-btn" id="btnPlayerStop" type="button" title="Dừng" aria-label="Dừng">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-              </button>
-            </div>
-
-            <!-- Cài đặt phát thu gọn -->
-            <details class="player-settings mt-12">
-              <summary>Cài đặt nghe & nhạc nền</summary>
-              <div class="player-settings-body">
-                <div class="notice-box">
-                  Giọng đọc trình duyệt có thể bị hệ điều hành tạm ngắt khi khóa màn hình. Tải file audio (MP3/M4A/WAV) để nghe nền ổn định hơn.
-                </div>
-                <div class="grid-2 mt-8">
-                  <div>
-                    <label class="field-label">Thời lượng nghe (phút)</label>
-                    <div class="duration-chips" id="durationChips">
-                      <button class="chip selectable" data-min="5" type="button">5p</button>
-                      <button class="chip selectable active" data-min="10" type="button">10p</button>
-                      <button class="chip selectable" data-min="15" type="button">15p</button>
-                      <button class="chip selectable" data-min="20" type="button">20p</button>
-                      <button class="chip selectable" data-min="30" type="button">30p</button>
-                      <button class="chip selectable" data-min="60" type="button">60p</button>
-                    </div>
-                    <input type="number" class="input-box mt-8" id="customDurationInput" min="1" max="180" value="10" />
-                  </div>
-                  <div>
-                    <label class="field-label" for="repeatModeSelect">Chế độ lặp</label>
-                    <select class="input-box" id="repeatModeSelect">
-                      <option value="all">Lặp toàn bộ danh sách</option>
-                      <option value="one">Lặp một câu</option>
-                      <option value="once">Phát một lần</option>
-                    </select>
-                    <label class="field-label mt-8" for="voiceSelect">Giọng đọc thiết bị</label>
-                    <select class="input-box" id="voiceSelect"></select>
-                  </div>
-                </div>
-                <div class="grid-3 mt-8">
-                  <div>
-                    <label class="field-label">Tốc độ: <span id="rateVal">0.95x</span></label>
-                    <input type="range" id="rateSlider" min="0.5" max="1.5" step="0.05" value="0.95" />
-                  </div>
-                  <div>
-                    <label class="field-label">Âm lượng giọng: <span id="voiceVolVal">100%</span></label>
-                    <input type="range" id="voiceVolSlider" min="0" max="1" step="0.05" value="1" />
-                  </div>
-                  <div>
-                    <label class="field-label">Nghỉ giữa câu: <span id="pauseVal">2s</span></label>
-                    <input type="range" id="pauseSlider" min="0" max="10" step="0.5" value="2" />
-                  </div>
-                </div>
-                <div class="grid-2 mt-8">
-                  <div>
-                    <label class="field-label" for="bgAudioUpload">Nhạc nền tùy chọn</label>
-                    <input type="file" class="input-box" id="bgAudioUpload" accept="audio/*" />
-                    <small id="bgAudioName" class="muted-sm">Chưa tải nhạc nền</small>
-                  </div>
-                  <div>
-                    <label class="field-label">Âm lượng nhạc nền: <span id="bgVolVal">30%</span></label>
-                    <input type="range" id="bgVolSlider" min="0" max="1" step="0.05" value="0.3" />
-                  </div>
-                </div>
-              </div>
-            </details>
-
-            <details class="player-settings mt-8" open>
-              <summary>Chỉnh sửa danh sách câu</summary>
-              <div id="manifestLinesEditor" class="lines-editor"></div>
-            </details>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 4: JOURNAL ==================== -->
-        <section class="screen" id="screen-journal" aria-label="Nhật ký số">
-          <div class="screen-header">
-            <div>
-              <span class="eyebrow">Digital Diary</span>
-              <h2 class="page-title">Journal</h2>
-            </div>
-            <span class="muted-sm" id="journalAutoSave">Tự động lưu</span>
-          </div>
-
-          <div class="segmented-scroll" id="journalSubTabs">
-            <button class="sub-tab active" data-jtab="j-369" type="button">369</button>
-            <button class="sub-tab" data-jtab="j-script" type="button">Scripting</button>
-            <button class="sub-tab" data-jtab="j-gratitude" type="button">Gratitude</button>
-            <button class="sub-tab" data-jtab="j-wins" type="button">Small Wins</button>
-            <button class="sub-tab" data-jtab="j-monthly" type="button">Monthly Focus</button>
-            <button class="sub-tab" data-jtab="j-letter" type="button">Future Letter</button>
-          </div>
-
-          <div class="j-panel active" id="j-369">
-            <div class="card paper-card">
-              <div class="card-head">
-                <h3 class="section-title">369 Method</h3>
-                <span id="j369Date" class="badge-soft"></span>
-              </div>
-              <label class="field-label" for="j369Affirmation">Câu affirmation hôm nay</label>
-              <input type="text" class="input-box" id="j369Affirmation" placeholder="Tôi xứng đáng với một cuộc sống bình an và rực rỡ." />
-              <div class="j369-section"><strong>Buổi sáng · 3 lần</strong><div id="j369Morning" class="j369-list"></div></div>
-              <div class="j369-section"><strong>Buổi chiều · 6 lần</strong><div id="j369Afternoon" class="j369-list"></div></div>
-              <div class="j369-section"><strong>Buổi tối · 9 lần</strong><div id="j369Evening" class="j369-list"></div></div>
-            </div>
-          </div>
-
-          <div class="j-panel" id="j-script">
-            <div class="card paper-card">
-              <h3 class="section-title">Scripting</h3>
-              <p class="muted-sm mt-4">Viết như thể mọi điều tốt đẹp đã thành hiện thực.</p>
-              <input type="text" class="input-box mt-10" id="scriptTitleInput" placeholder="Tiêu đề bài viết..." />
-              <textarea class="input-box mt-8 paper-textarea" id="scriptBodyInput" rows="6" placeholder="Hôm nay mình thức dậy với cảm giác nhẹ nhàng, biết ơn vì..."></textarea>
-              <button class="btn btn-primary btn-sm mt-10" id="btnSaveScript" type="button">Lưu bài scripting</button>
-              <div id="scriptList" class="mt-12"></div>
-            </div>
-          </div>
-
-          <div class="j-panel" id="j-gratitude">
-            <div class="card paper-card">
-              <h3 class="section-title">Gratitude Journal</h3>
-              <textarea class="input-box mt-10 paper-textarea" id="gratitudeInput" rows="4" placeholder="Hôm nay bạn biết ơn điều nhỏ nào?"></textarea>
-              <button class="btn btn-primary btn-sm mt-10" id="btnSaveGratitude" type="button">Lưu điều biết ơn</button>
-              <div id="gratitudeList" class="mt-10"></div>
-            </div>
-          </div>
-
-          <div class="j-panel" id="j-wins">
-            <div class="card paper-card">
-              <h3 class="section-title">Small Wins</h3>
-              <textarea class="input-box mt-10 paper-textarea" id="smallWinInput" rows="3" placeholder="Một bước tiến nhỏ bạn muốn ghi nhận hôm nay..."></textarea>
-              <button class="btn btn-primary btn-sm mt-10" id="btnSaveSmallWin" type="button">Lưu thành tựu nhỏ</button>
-              <div id="smallWinList" class="mt-10"></div>
-            </div>
-          </div>
-
-          <div class="j-panel" id="j-monthly">
-            <div class="card paper-card">
-              <div class="card-head">
-                <h3 class="section-title">Monthly Focus</h3>
-                <span id="activeMonthLabel" class="badge-soft">Tháng 1 / 2027</span>
-              </div>
-              <div class="month-tabs" id="monthTabs"></div>
-              <textarea class="input-box paper-textarea" id="monthlyFocusInput" rows="7" placeholder="Mục tiêu trọng tâm và thói quen trong tháng này..."></textarea>
-            </div>
-          </div>
-
-          <div class="j-panel" id="j-letter">
-            <div class="card paper-card lined-paper">
-              <div class="card-head">
-                <h3 class="section-title">Letter to My Future Self</h3>
-                <span class="badge-soft">31/12/2027</span>
-              </div>
-              <textarea class="letter-textarea" id="futureLetter" placeholder="Gửi tôi của cuối năm 2027..."></textarea>
-              <div class="row-between mt-8">
-                <span id="letterSavedStatus" class="muted-sm">Tự động lưu trên thiết bị</span>
-                <button class="btn btn-primary btn-sm" id="btnSaveLetter" type="button">Lưu lá thư</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 5: MORE & SETTINGS ==================== -->
-        <section class="screen" id="screen-more" aria-label="Cài đặt">
-          <div class="screen-header">
-            <div>
-              <span class="eyebrow">Preferences</span>
-              <h2 class="page-title">More & Settings</h2>
-            </div>
-          </div>
-
-          <div class="settings-stack">
-            <!-- Hồ sơ cá nhân -->
-            <div class="card settings-card">
-              <div class="settings-head">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
-                <strong>Hồ sơ cá nhân</strong>
-              </div>
-              <div class="row-between mt-10">
-                <span class="muted-sm" id="profileNameSummary">Chưa đặt tên</span>
-                <button class="btn btn-soft btn-sm" id="btnEditNameMore" type="button">Sửa tên</button>
-              </div>
-            </div>
-
-            <!-- Giao diện & Bảng màu -->
-            <div class="card settings-card">
-              <div class="settings-head">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                <strong>Giao diện & bảng màu</strong>
-              </div>
-              <div class="theme-swatches mt-10">
-                <button class="swatch-btn" data-theme="pink" style="background:#FFD6E4;" title="Hồng sữa" type="button"></button>
-                <button class="swatch-btn" data-theme="lilac" style="background:#E6DBFF;" title="Lilac" type="button"></button>
-                <button class="swatch-btn" data-theme="matcha" style="background:#D5F2DE;" title="Matcha" type="button"></button>
-                <button class="swatch-btn" data-theme="sky" style="background:#D4ECFF;" title="Sky" type="button"></button>
-                <button class="swatch-btn" data-theme="peach" style="background:#FFE2CC;" title="Peach" type="button"></button>
-              </div>
-              <div class="row-between mt-12">
-                <label class="muted-sm" for="customAccentColor">Màu nhấn tùy chỉnh</label>
-                <input type="color" id="customAccentColor" class="color-picker" value="#D8789C" />
-              </div>
-            </div>
-
-            <!-- Font chữ -->
-            <div class="card settings-card">
-              <div class="settings-head">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-                <strong>Font chữ tiêu đề & affirmation</strong>
-              </div>
-              <select class="input-box mt-10" id="scriptFontSelect">
-                <option value="Dancing Script">Dancing Script (mặc định)</option>
-                <option value="Pacifico">Pacifico</option>
-                <option value="Great Vibes">Great Vibes</option>
-                <option value="Be Vietnam Pro">Be Vietnam Pro (tối giản)</option>
-              </select>
-            </div>
-
-            <!-- Âm thanh & Routine -->
-            <div class="card settings-card">
-              <div class="settings-head">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                <strong>Âm thanh & Routine</strong>
-              </div>
-              <div class="row-between mt-10">
-                <span class="muted-sm">Cấu hình Manifest sáng và tối</span>
-                <button class="btn btn-soft btn-sm" id="btnOpenRoutineMore" type="button">Cài đặt</button>
-              </div>
-            </div>
-
-            <!-- Cài đặt ứng dụng -->
-            <div class="card settings-card">
-              <div class="settings-head">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                <strong>Cài đặt ứng dụng (PWA)</strong>
-              </div>
-              <div id="nativeInstallWrap" style="display:none;" class="mt-10">
-                <button class="btn btn-primary btn-sm" id="btnNativeInstall" type="button">Cài đặt Lumi ngay</button>
-              </div>
-              <div class="install-steps mt-10"><strong>iPhone / iPad (Safari):</strong> Chia sẻ → Thêm vào Màn hình chính → mở từ icon <b>Lumi</b>.</div>
-              <div class="install-steps"><strong>Android / Laptop (Chrome, Edge):</strong> Chọn Cài đặt ứng dụng trong menu trình duyệt.</div>
-            </div>
-
-            <!-- Sao lưu dữ liệu -->
-            <div class="card settings-card">
-              <div class="settings-head">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <strong>Sao lưu & khôi phục dữ liệu</strong>
-              </div>
-              <p class="muted-sm mt-8">Dữ liệu lưu trên thiết bị của bạn và có thể mất nếu xóa dữ liệu trình duyệt.</p>
-              <div class="btn-row mt-10">
-                <button class="btn btn-primary btn-sm" id="btnExportJson" type="button">Xuất JSON</button>
-                <label class="btn btn-soft btn-sm file-btn">Nhập JSON<input type="file" id="importJsonInput" accept="application/json" hidden /></label>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <!-- MINI PLAYER -->
-  <div class="mini-player" id="miniPlayer" hidden>
-    <div class="mini-player-info">
-      <strong id="miniPlayerTitle">Manifest</strong>
-      <small id="miniPlayerTime">00:00</small>
-    </div>
-    <div class="mini-player-actions">
-      <button class="icon-circle-btn" id="btnMiniPause" type="button" aria-label="Tạm dừng hoặc Tiếp tục">⏸</button>
-      <button class="icon-circle-btn" id="btnMiniStop" type="button" aria-label="Dừng phát">⏹</button>
-    </div>
-  </div>
-
-  <!-- CỤM 4 NÚT NỔI (THU GỌN MẶC ĐỊNH) -->
-  <div class="fab-dock collapsed" id="fabDock" aria-label="Thao tác nhanh">
-    <div class="fab-items">
-      <button class="fab-btn" id="btnToggleEdit" type="button" title="Chế độ chỉnh sửa">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-      </button>
-      <button class="fab-btn" id="btnSaveAll" type="button" title="Lưu thay đổi">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
-      </button>
-      <button class="fab-btn" id="btnToggleMotion" type="button" title="Bật/tắt hiệu ứng">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
-      </button>
-      <button class="fab-btn" id="btnResetBoard" type="button" title="Khôi phục mẫu">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-      </button>
-    </div>
-    <button class="fab-btn fab-main" id="btnFabToggle" type="button" aria-label="Mở hoặc thu gọn nút thao tác">＋</button>
-  </div>
-
-  <!-- BOTTOM NAVIGATION (Mobile) -->
-  <nav class="bottom-nav" aria-label="Điều hướng chính">
-    <button class="nav-tab-btn active" data-screen="screen-home" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
-      <small>Home</small>
-    </button>
-    <button class="nav-tab-btn" data-screen="screen-boards" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
-      <small>Boards</small>
-    </button>
-    <button class="nav-tab-btn" data-screen="screen-manifest" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></svg>
-      <small>Manifest</small>
-    </button>
-    <button class="nav-tab-btn" data-screen="screen-journal" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      <small>Journal</small>
-    </button>
-    <button class="nav-tab-btn" data-screen="screen-more" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <small>More</small>
-    </button>
-  </nav>
-
-  <!-- BOTTOM SHEET / MODAL: TẠO PROMPT CHATGPT & MANIFEST MỚI -->
-  <div class="modal-backdrop" id="promptSheetModal">
-    <div class="modal-box modal-lg">
-      <div class="sheet-handle"></div>
-      <div class="card-head">
-        <h3 class="section-title">Tạo manifest mới bằng ChatGPT</h3>
-        <button class="icon-circle-btn" id="btnClosePromptSheet" type="button" aria-label="Đóng">✕</button>
+          <button class="btn btn-primary btn-sm" id="btnCheckInToday" type="button">✓ Đánh dấu hôm nay</button>
+        </div>
       </div>
-      <div class="sheet-scroll">
-        <label class="field-label">1. Chọn một hoặc nhiều chủ đề</label>
+
+      <!-- Routine Sáng / Tối -->
+      <div class="soft-card">
+        <div class="card-head">
+          <h2 class="script-subheading">☀️ Routine Sáng & 🌙 Tối</h2>
+          <button class="btn btn-soft btn-sm" id="btnOpenRoutineModal" type="button">⚙️ Cài đặt</button>
+        </div>
+        <div class="routine-grid">
+          <div class="routine-box">
+            <strong>☀️ Morning Ritual</strong>
+            <p id="morningSummary" class="muted-sm">Chưa chọn manifest</p>
+            <button class="btn btn-primary btn-sm" id="btnPlayMorning" type="button">▶ Bắt đầu</button>
+          </div>
+          <div class="routine-box">
+            <strong>🌙 Night Ritual</strong>
+            <p id="nightSummary" class="muted-sm">Chưa chọn manifest</p>
+            <button class="btn btn-primary btn-sm" id="btnPlayNight" type="button">▶ Bắt đầu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mood Check-in, Rút quẻ, Focus Timer -->
+      <div class="grid-3">
+        <div class="soft-card center-card">
+          <div class="label-sm">😊 Tâm trạng hôm nay</div>
+          <div class="mood-list" id="moodList">
+            <button class="mood-btn" data-mood="🥰" type="button" title="Hạnh phúc">🥰</button>
+            <button class="mood-btn" data-mood="😌" type="button" title="Bình yên">😌</button>
+            <button class="mood-btn" data-mood="🤩" type="button" title="Hào hứng">🤩</button>
+            <button class="mood-btn" data-mood="🥹" type="button" title="Xúc động">🥹</button>
+            <button class="mood-btn" data-mood="😴" type="button" title="Cần nghỉ">😴</button>
+          </div>
+          <small id="moodNote" class="muted-sm">Chạm để chọn cảm xúc ♡</small>
+        </div>
+
+        <div class="soft-card center-card">
+          <div class="label-sm">🎲 Thông điệp 2027</div>
+          <p class="fortune-text" id="fortuneText">Bấm nút để rút một lời nhắn dịu dàng ✨</p>
+          <button class="btn btn-primary btn-sm" id="btnDrawFortune" type="button">🔮 Rút thông điệp</button>
+        </div>
+
+        <div class="soft-card center-card">
+          <div class="label-sm">⏱️ Focus Timer</div>
+          <div class="pomo-time" id="pomoDisplay">25:00</div>
+          <div class="row-center">
+            <button class="btn btn-primary btn-sm" id="btnPomoStart" type="button">▶ Bắt đầu</button>
+            <button class="btn btn-soft btn-sm" id="btnPomoReset" type="button">↺ Đặt lại</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- My 2027 Word -->
+      <div class="soft-card center-card">
+        <div class="label-sm">💫 My 2027 Word</div>
+        <div class="word-display script-heading" id="wordDisplay">Bloom</div>
+        <input type="text" class="input-pill" id="wordInput" maxlength="24" placeholder="Nhập từ khóa năm 2027..." />
+        <div class="word-chips">
+          <button class="chip" data-word="Growth" type="button">Growth</button>
+          <button class="chip" data-word="Healing" type="button">Healing</button>
+          <button class="chip" data-word="Bloom" type="button">Bloom</button>
+          <button class="chip" data-word="Discipline" type="button">Discipline</button>
+          <button class="chip" data-word="Abundance" type="button">Abundance</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BOARDS (Nhiều Vision Board + 9 nhóm gốc) -->
+    <section class="screen" id="screen-boards" aria-label="Vision Boards">
+      <div class="screen-header">
+        <h2 class="script-heading">🌸 Vision Boards</h2>
+        <button class="btn btn-primary btn-sm" id="btnCreateBoard" type="button">＋ Board mới</button>
+      </div>
+
+      <!-- Bộ chọn nhiều Vision Board -->
+      <div class="board-switcher" id="boardSwitcher"></div>
+      <div class="board-toolbar" id="boardToolbar"></div>
+
+      <!-- My Biggest Dream (Centerpiece của board đang chọn) -->
+      <div id="biggestDreamMount"></div>
+
+      <!-- 8 nhóm mục tiêu (collage 1-2 cột trên điện thoại, nhiều hơn trên desktop) -->
+      <div class="board-grid" id="boardGrid"></div>
+    </section>
+
+    <!-- TAB 3: MANIFEST STUDIO & PLAYER -->
+    <section class="screen" id="screen-manifest" aria-label="Manifest Studio">
+      <div class="screen-header">
+        <h2 class="script-heading">✨ Manifest Studio</h2>
+        <button class="btn btn-primary btn-sm" id="btnNewManifest" type="button">＋ Tạo bản mới</button>
+      </div>
+
+      <!-- Tìm kiếm & Lọc -->
+      <div class="soft-card">
+        <div class="filter-row">
+          <input type="search" class="input-box" id="manifestSearch" placeholder="Tìm theo tên, chủ đề, nội dung..." />
+          <select class="input-box" id="manifestTopicFilter" aria-label="Lọc theo chủ đề">
+            <option value="all">Tất cả chủ đề</option>
+            <option value="bản thân">Bản thân</option>
+            <option value="học tập">Học tập</option>
+            <option value="công việc">Công việc</option>
+            <option value="tài chính">Tài chính</option>
+            <option value="tình yêu">Tình yêu</option>
+            <option value="gia đình">Gia đình</option>
+            <option value="sức khỏe">Sức khỏe</option>
+            <option value="du lịch">Du lịch</option>
+            <option value="lối sống">Lối sống</option>
+            <option value="phát triển nội tâm">Phát triển nội tâm</option>
+          </select>
+          <button class="btn btn-soft btn-sm" id="btnFilterFav" type="button">♡ Yêu thích</button>
+        </div>
+      </div>
+
+      <!-- Danh sách Manifest đã lưu -->
+      <div class="manifest-list" id="manifestList"></div>
+
+      <!-- Trình tạo Prompt ChatGPT (không gọi API trả phí) -->
+      <div class="soft-card" id="promptBuilderCard">
+        <div class="card-head">
+          <h3 class="script-subheading">🪄 Tạo lời manifest bằng ChatGPT</h3>
+          <span class="badge-soft">Miễn phí · Không cần API</span>
+        </div>
+
+        <label class="field-label">1. Chọn một hoặc nhiều chủ đề:</label>
         <div class="topic-chips" id="topicChips">
-          <button type="button" class="chip selectable active" data-topic="bản thân">Bản thân</button>
+          <button type="button" class="chip selectable" data-topic="bản thân">Bản thân</button>
           <button type="button" class="chip selectable" data-topic="học tập">Học tập</button>
           <button type="button" class="chip selectable" data-topic="công việc">Công việc</button>
           <button type="button" class="chip selectable" data-topic="tài chính">Tài chính</button>
@@ -643,20 +206,20 @@
           <button type="button" class="chip selectable" data-topic="sức khỏe">Sức khỏe</button>
           <button type="button" class="chip selectable" data-topic="du lịch">Du lịch</button>
           <button type="button" class="chip selectable" data-topic="lối sống">Lối sống</button>
-          <button type="button" class="chip selectable" data-topic="phát triển nội tâm">Nội tâm</button>
+          <button type="button" class="chip selectable" data-topic="phát triển nội tâm">Phát triển nội tâm</button>
         </div>
-        <input type="text" class="input-box mt-8" id="customTopicInput" placeholder="Hoặc tự nhập chủ đề khác..." />
+        <input type="text" class="input-box mt-8" id="customTopicInput" placeholder="Hoặc tự nhập chủ đề khác (cách nhau bằng dấu phẩy)..." />
 
-        <label class="field-label" for="promptDesire">2. Mong muốn cụ thể</label>
-        <textarea class="input-box" id="promptDesire" rows="2" placeholder="Ví dụ: Hoàn thành tốt khóa học và giữ tinh thần nhẹ nhàng..."></textarea>
+        <label class="field-label" for="promptDesire">2. Mong muốn cụ thể:</label>
+        <textarea class="input-box" id="promptDesire" rows="2" placeholder="Ví dụ: Hoàn thành tốt khóa học và có công việc ổn định, tinh thần nhẹ nhàng..."></textarea>
 
         <div class="grid-2 mt-8">
           <div>
-            <label class="field-label" for="promptEmotion">3. Cảm xúc hướng tới</label>
+            <label class="field-label" for="promptEmotion">3. Cảm xúc muốn hướng tới:</label>
             <input type="text" class="input-box" id="promptEmotion" value="bình an, tự tin và biết ơn" />
           </div>
           <div>
-            <label class="field-label" for="promptLang">4. Ngôn ngữ</label>
+            <label class="field-label" for="promptLang">4. Ngôn ngữ:</label>
             <select class="input-box" id="promptLang">
               <option value="tiếng Việt">Tiếng Việt</option>
               <option value="tiếng Anh">Tiếng Anh</option>
@@ -664,9 +227,10 @@
             </select>
           </div>
         </div>
+
         <div class="grid-2 mt-8">
           <div>
-            <label class="field-label" for="promptStyle">5. Giọng văn</label>
+            <label class="field-label" for="promptStyle">5. Giọng văn:</label>
             <select class="input-box" id="promptStyle">
               <option value="nhẹ nhàng">Nhẹ nhàng</option>
               <option value="tự tin">Tự tin</option>
@@ -676,7 +240,7 @@
             </select>
           </div>
           <div>
-            <label class="field-label" for="promptLength">6. Độ dài</label>
+            <label class="field-label" for="promptLength">6. Độ dài:</label>
             <select class="input-box" id="promptLength">
               <option value="ngắn (khoảng 100-150 từ)">Ngắn (100–150 từ)</option>
               <option value="vừa (khoảng 200-300 từ)" selected>Vừa (200–300 từ)</option>
@@ -686,45 +250,316 @@
         </div>
 
         <div class="btn-row mt-12">
-          <button class="btn btn-primary" id="btnCopyPrompt" type="button">Sao chép prompt</button>
-          <a class="btn btn-soft" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a>
+          <button class="btn btn-primary" id="btnCopyPrompt" type="button">📋 Sao chép prompt</button>
+          <a class="btn btn-soft" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">↗ Mở ChatGPT</a>
         </div>
 
-        <label class="field-label mt-12" for="pasteResultArea">7. Dán kết quả từ ChatGPT (hoặc tự viết)</label>
-        <textarea class="input-box" id="pasteResultArea" rows="4" placeholder="Dán đoạn manifest và 5 câu affirmation vào đây..."></textarea>
+        <label class="field-label mt-12" for="pasteResultArea">7. Dán kết quả từ ChatGPT về đây (hoặc tự viết):</label>
+        <textarea class="input-box" id="pasteResultArea" rows="5" placeholder="Dán đoạn manifest và 5 câu affirmation từ ChatGPT vào đây..."></textarea>
         <div class="grid-2 mt-8">
-          <input type="text" class="input-box" id="newManifestTitle" placeholder="Đặt tên bản manifest..." />
-          <select class="input-box" id="linkBoardSelect" aria-label="Liên kết Vision Board"></select>
+          <input type="text" class="input-box" id="newManifestTitle" placeholder="Đặt tên cho bản manifest..." />
+          <select class="input-box" id="linkBoardSelect" aria-label="Liên kết với Vision Board"></select>
         </div>
-        <button class="btn btn-primary mt-12" id="btnSavePastedManifest" type="button" style="width:100%;">Lưu bản manifest</button>
+        <button class="btn btn-primary mt-8" id="btnSavePastedManifest" type="button">💾 Lưu thành bản manifest</button>
       </div>
+
+      <!-- Khung chỉnh sửa & Manifest Player riêng -->
+      <div class="soft-card" id="manifestPlayerCard">
+        <div class="card-head">
+          <h3 class="script-subheading">🎧 Manifest Player</h3>
+          <span id="playerActiveTitle" class="badge-soft">Chưa chọn bản</span>
+        </div>
+
+        <div class="notice-box">
+          <strong>Lưu ý nghe nền:</strong> Giọng đọc trình duyệt (Speech Synthesis) có thể bị iPhone/Android tạm ngắt khi khóa màn hình. Để nghe nền ổn định nhất, bạn có thể <b>tải file audio (MP3/M4A/WAV)</b> của riêng mình ở mục bên dưới.
+        </div>
+
+        <div class="grid-2 mt-8">
+          <div>
+            <label class="field-label">Thời lượng nghe (phút):</label>
+            <div class="duration-chips" id="durationChips">
+              <button class="chip selectable" data-min="5" type="button">5p</button>
+              <button class="chip selectable active" data-min="10" type="button">10p</button>
+              <button class="chip selectable" data-min="15" type="button">15p</button>
+              <button class="chip selectable" data-min="20" type="button">20p</button>
+              <button class="chip selectable" data-min="30" type="button">30p</button>
+              <button class="chip selectable" data-min="60" type="button">60p</button>
+            </div>
+            <input type="number" class="input-box mt-8" id="customDurationInput" min="1" max="180" value="10" placeholder="Tự nhập số phút..." />
+          </div>
+
+          <div>
+            <label class="field-label" for="repeatModeSelect">Chế độ lặp:</label>
+            <select class="input-box" id="repeatModeSelect">
+              <option value="all">Lặp toàn bộ danh sách</option>
+              <option value="one">Lặp một câu đang chọn</option>
+              <option value="once">Phát một lần</option>
+            </select>
+
+            <label class="field-label mt-8" for="voiceSelect">Giọng đọc trên thiết bị:</label>
+            <select class="input-box" id="voiceSelect"></select>
+          </div>
+        </div>
+
+        <div class="grid-3 mt-8">
+          <div>
+            <label class="field-label">Tốc độ: <span id="rateVal">0.95x</span></label>
+            <input type="range" id="rateSlider" min="0.5" max="1.5" step="0.05" value="0.95" />
+          </div>
+          <div>
+            <label class="field-label">Âm lượng giọng: <span id="voiceVolVal">100%</span></label>
+            <input type="range" id="voiceVolSlider" min="0" max="1" step="0.05" value="1" />
+          </div>
+          <div>
+            <label class="field-label">Nghỉ giữa câu: <span id="pauseVal">2s</span></label>
+            <input type="range" id="pauseSlider" min="0" max="10" step="0.5" value="2" />
+          </div>
+        </div>
+
+        <div class="grid-2 mt-8">
+          <div>
+            <label class="field-label" for="bgAudioUpload">Nhạc nền / Audio thư giãn của bạn (tùy chọn):</label>
+            <input type="file" class="input-box" id="bgAudioUpload" accept="audio/*" />
+            <small id="bgAudioName" class="muted-sm">Chưa tải nhạc nền</small>
+          </div>
+          <div>
+            <label class="field-label">Âm lượng nhạc nền: <span id="bgVolVal">30%</span></label>
+            <input type="range" id="bgVolSlider" min="0" max="1" step="0.05" value="0.3" />
+          </div>
+        </div>
+
+        <div class="player-progress-wrap mt-12">
+          <div class="progress-track"><div class="progress-fill" id="playerProgressBar"></div></div>
+          <div class="row-between muted-sm">
+            <span id="playerCurrentLine">Sẵn sàng phát</span>
+            <span id="playerTimeLeft">10:00</span>
+          </div>
+        </div>
+
+        <div class="btn-row mt-12">
+          <button class="btn btn-primary" id="btnPlayerPlay" type="button">▶ Phát</button>
+          <button class="btn btn-soft" id="btnPlayerPause" type="button">⏸ Tạm dừng</button>
+          <button class="btn btn-soft" id="btnPlayerStop" type="button">⏹ Dừng</button>
+        </div>
+
+        <label class="field-label mt-12">Danh sách câu trong bản manifest (tách câu, sửa hoặc chọn câu để lặp):</label>
+        <div id="manifestLinesEditor" class="lines-editor"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: JOURNAL -->
+    <section class="screen" id="screen-journal" aria-label="Nhật ký và Thực hành">
+      <div class="screen-header">
+        <h2 class="script-heading">💌 Journal & Rituals</h2>
+      </div>
+
+      <div class="sub-tabs" id="journalSubTabs">
+        <button class="sub-tab active" data-jtab="j-369" type="button">369</button>
+        <button class="sub-tab" data-jtab="j-script" type="button">Scripting</button>
+        <button class="sub-tab" data-jtab="j-gratitude" type="button">Biết ơn & Wins</button>
+        <button class="sub-tab" data-jtab="j-monthly" type="button">Theo tháng</button>
+        <button class="sub-tab" data-jtab="j-letter" type="button">Thư 2027</button>
+      </div>
+
+      <!-- 369 Journal -->
+      <div class="j-panel active" id="j-369">
+        <div class="soft-card">
+          <div class="card-head">
+            <h3 class="script-subheading">✨ 369 Method Journal</h3>
+            <span id="j369Date" class="badge-soft"></span>
+          </div>
+          <label class="field-label" for="j369Affirmation">Câu affirmation hôm nay:</label>
+          <input type="text" class="input-box" id="j369Affirmation" placeholder="Tôi xứng đáng với một cuộc sống bình an và rực rỡ." />
+          <div class="j369-section">
+            <strong>🌅 Buổi sáng (3 lần)</strong>
+            <div id="j369Morning" class="j369-list"></div>
+          </div>
+          <div class="j369-section">
+            <strong>☀️ Buổi chiều (6 lần)</strong>
+            <div id="j369Afternoon" class="j369-list"></div>
+          </div>
+          <div class="j369-section">
+            <strong>🌙 Buổi tối (9 lần)</strong>
+            <div id="j369Evening" class="j369-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scripting -->
+      <div class="j-panel" id="j-script">
+        <div class="soft-card">
+          <h3 class="script-subheading">📖 Scripting – Viết như đã thành hiện thực</h3>
+          <input type="text" class="input-box mt-8" id="scriptTitleInput" placeholder="Tiêu đề (VD: Một ngày tuyệt vời cuối năm 2027)..." />
+          <textarea class="input-box mt-8" id="scriptBodyInput" rows="5" placeholder="Hôm nay mình thức dậy với cảm giác nhẹ nhàng, biết ơn vì..."></textarea>
+          <button class="btn btn-primary mt-8" id="btnSaveScript" type="button">💾 Lưu bài scripting</button>
+          <div id="scriptList" class="mt-12"></div>
+        </div>
+      </div>
+
+      <!-- Gratitude & Small Wins -->
+      <div class="j-panel" id="j-gratitude">
+        <div class="soft-card">
+          <h3 class="script-subheading">🌷 Gratitude Journal</h3>
+          <textarea class="input-box mt-8" id="gratitudeInput" rows="3" placeholder="Hôm nay bạn biết ơn 3 điều nhỏ nào?"></textarea>
+          <button class="btn btn-primary btn-sm mt-8" id="btnSaveGratitude" type="button">＋ Lưu điều biết ơn</button>
+          <div id="gratitudeList" class="mt-8"></div>
+        </div>
+
+        <div class="soft-card">
+          <h3 class="script-subheading">🏆 Small Wins</h3>
+          <textarea class="input-box mt-8" id="smallWinInput" rows="2" placeholder="Một bước tiến nhỏ bạn muốn ghi nhận hôm nay..."></textarea>
+          <button class="btn btn-primary btn-sm mt-8" id="btnSaveSmallWin" type="button">＋ Lưu thành tựu nhỏ</button>
+          <div id="smallWinList" class="mt-8"></div>
+        </div>
+      </div>
+
+      <!-- Monthly Focus (Giữ nguyên từ bản cũ) -->
+      <div class="j-panel" id="j-monthly">
+        <div class="soft-card">
+          <div class="card-head">
+            <h3 class="script-subheading">📅 Monthly Focus</h3>
+            <span id="activeMonthLabel" class="badge-soft">Tháng 1 / 2027</span>
+          </div>
+          <div class="month-tabs" id="monthTabs"></div>
+          <textarea class="input-box" id="monthlyFocusInput" rows="6" placeholder="Viết mục tiêu trọng tâm, niềm vui nhỏ hoặc thói quen bạn muốn duy trì trong tháng này..."></textarea>
+        </div>
+      </div>
+
+      <!-- Future Self Letter (Giữ nguyên từ bản cũ) -->
+      <div class="j-panel" id="j-letter">
+        <div class="soft-card lined-paper">
+          <div class="card-head">
+            <h3 class="script-subheading">💌 Letter to My Future Self</h3>
+            <span class="muted-sm">31/12/2027</span>
+          </div>
+          <textarea class="letter-textarea" id="futureLetter" placeholder="Gửi tôi của cuối năm 2027..."></textarea>
+          <div class="row-between mt-8">
+            <span id="letterSavedStatus" class="muted-sm">Tự động lưu trên thiết bị ♡</span>
+            <button class="btn btn-primary btn-sm" id="btnSaveLetter" type="button">💾 Lưu lá thư</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MORE (Giao diện, Dữ liệu, Sao lưu, Cài đặt PWA) -->
+    <section class="screen" id="screen-more" aria-label="Cài đặt và Sao lưu">
+      <div class="screen-header">
+        <h2 class="script-heading">🎀 More & Settings</h2>
+      </div>
+
+      <!-- Giao diện & Font viết tay -->
+      <div class="soft-card">
+        <h3 class="script-subheading">🎨 Bảng màu & Font tiêu đề</h3>
+        <div class="theme-swatches mt-8">
+          <button class="swatch-btn" data-theme="pink" style="background: linear-gradient(135deg,#ffd1e2,#e9d8ff);" title="Hồng sữa" type="button"></button>
+          <button class="swatch-btn" data-theme="lilac" style="background: linear-gradient(135deg,#dfd0ff,#ffd6ea);" title="Lilac" type="button"></button>
+          <button class="swatch-btn" data-theme="matcha" style="background: linear-gradient(135deg,#d1f0dc,#fff3c4);" title="Matcha" type="button"></button>
+          <button class="swatch-btn" data-theme="sky" style="background: linear-gradient(135deg,#d1ebff,#e6dcff);" title="Sky" type="button"></button>
+          <button class="swatch-btn" data-theme="peach" style="background: linear-gradient(135deg,#ffe0c7,#fff1b8);" title="Peach" type="button"></button>
+        </div>
+
+        <div class="grid-2 mt-8">
+          <div>
+            <label class="field-label" for="customAccentColor">Màu chủ đạo tùy chỉnh:</label>
+            <input type="color" id="customAccentColor" class="color-picker" value="#f497b6" />
+          </div>
+          <div>
+            <label class="field-label" for="scriptFontSelect">Font tiêu đề viết tay:</label>
+            <select class="input-box" id="scriptFontSelect">
+              <option value="Dancing Script">Dancing Script (mặc định)</option>
+              <option value="Pacifico">Pacifico (mềm mại)</option>
+              <option value="Great Vibes">Great Vibes (thanh mảnh)</option>
+              <option value="Be Vietnam Pro">Be Vietnam Pro (tối giản)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cài đặt thành App Lumi -->
+      <div class="soft-card">
+        <h3 class="script-subheading">📲 Cài Lumi lên điện thoại / máy tính</h3>
+        <div id="nativeInstallWrap" style="display:none;" class="mt-8">
+          <button class="btn btn-primary" id="btnNativeInstall" type="button">⚡ Cài đặt Lumi ngay</button>
+        </div>
+        <div class="install-steps mt-8">
+          <strong>🍏 iPhone / iPad (Safari):</strong> Bấm <b>Chia sẻ (Share)</b> → <b>Thêm vào Màn hình chính</b> → mở từ icon <b>Lumi</b> để chạy toàn màn hình.
+        </div>
+        <div class="install-steps">
+          <strong>🤖 Android (Chrome) / 💻 Laptop (Chrome, Edge):</strong> Bấm biểu tượng cài đặt trên thanh địa chỉ hoặc menu <b>⋮</b> → <b>Cài đặt ứng dụng Lumi</b>.
+        </div>
+      </div>
+
+      <!-- Sao lưu & Khôi phục JSON -->
+      <div class="soft-card">
+        <h3 class="script-subheading">🗄️ Dữ liệu & Sao lưu JSON</h3>
+        <p class="muted-sm mt-8">
+          Dữ liệu lưu hoàn toàn trên thiết bị của bạn (không cần tài khoản hay API trả phí, không tự đồng bộ giữa các máy và có thể mất nếu xóa dữ liệu trình duyệt). Hãy xuất file JSON để sao lưu an toàn.
+        </p>
+        <div class="btn-row mt-12">
+          <button class="btn btn-primary btn-sm" id="btnExportJson" type="button">⬇️ Xuất sao lưu JSON</button>
+          <label class="btn btn-soft btn-sm file-btn">
+            ⬆️ Nhập sao lưu JSON
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MINI PLAYER THU GỌN (HIỆN TRÊN MỌI TAB KHI ĐANG PHÁT) -->
+  <div class="mini-player" id="miniPlayer" hidden>
+    <div class="mini-player-info">
+      <strong id="miniPlayerTitle">Manifest</strong>
+      <small id="miniPlayerTime">00:00</small>
+    </div>
+    <div class="mini-player-actions">
+      <button class="icon-btn-lg" id="btnMiniPause" type="button" aria-label="Tạm dừng hoặc Tiếp tục">⏸</button>
+      <button class="icon-btn-lg" id="btnMiniStop" type="button" aria-label="Dừng phát">⏹</button>
     </div>
   </div>
+
+  <!-- CỤM 4 NÚT TRÒN GÓC PHẢI DƯỚI (CÓ THỂ THU GỌN) -->
+  <div class="fab-dock" id="fabDock" aria-label="Thao tác nhanh">
+    <div class="fab-items" id="fabItems">
+      <button class="fab-btn" id="btnToggleEdit" type="button" title="Chế độ chỉnh sửa">✏️</button>
+      <button class="fab-btn" id="btnSaveAll" type="button" title="Lưu thay đổi">💾</button>
+      <button class="fab-btn" id="btnToggleMotion" type="button" title="Bật/tắt hiệu ứng">✨</button>
+      <button class="fab-btn" id="btnResetBoard" type="button" title="Khôi phục mẫu">🔄</button>
+    </div>
+    <button class="fab-btn fab-main" id="btnFabToggle" type="button" aria-label="Mở hoặc thu gọn nút thao tác" title="Thu gọn / Mở rộng">＋</button>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG (5 TAB CHÍNH) -->
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <button class="nav-tab-btn active" data-screen="screen-home" type="button"><span>🏠</span><small>Home</small></button>
+    <button class="nav-tab-btn" data-screen="screen-boards" type="button"><span>🌸</span><small>Boards</small></button>
+    <button class="nav-tab-btn" data-screen="screen-manifest" type="button"><span>✨</span><small>Manifest</small></button>
+    <button class="nav-tab-btn" data-screen="screen-journal" type="button"><span>💌</span><small>Journal</small></button>
+    <button class="nav-tab-btn" data-screen="screen-more" type="button"><span>🎀</span><small>More</small></button>
+  </nav>
 
   <!-- MODALS -->
   <div class="modal-backdrop" id="nameModal">
     <div class="modal-box">
-      <div class="sheet-handle"></div>
-      <h3 class="section-title">Chào mừng đến với Lumi</h3>
-      <p class="muted-sm mt-8">Nhập tên hoặc biệt danh để Lumi cá nhân hóa lời chào mỗi ngày.</p>
-      <input type="text" class="input-box mt-10" id="userNameInput" maxlength="28" placeholder="Ví dụ: Hồng Phúc, Bé Mây..." />
+      <h3 class="script-subheading">🎀 Chào mừng đến với Lumi!</h3>
+      <p class="muted-sm mt-8">Nhập tên hoặc biệt danh để Lumi chào bạn mỗi ngày nhé (có thể bỏ qua và sửa sau).</p>
+      <input type="text" class="input-box mt-8" id="userNameInput" maxlength="28" placeholder="Ví dụ: Hồng Phúc, Bé Mây..." />
       <div class="modal-actions">
         <button class="btn btn-soft" id="btnSkipName" type="button">Bỏ qua</button>
-        <button class="btn btn-primary" id="btnSaveName" type="button">Lưu tên</button>
+        <button class="btn btn-primary" id="btnSaveName" type="button">Lưu tên ♡</button>
       </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="photoModal">
     <div class="modal-box">
-      <div class="sheet-handle"></div>
-      <h3 class="section-title">Chỉnh sửa ảnh Polaroid</h3>
-      <label class="field-label" for="photoUrlInput">Dán URL ảnh</label>
+      <h3 class="script-subheading">📸 Chỉnh sửa ảnh Polaroid</h3>
+      <label class="field-label" for="photoUrlInput">Dán URL ảnh:</label>
       <input type="url" class="input-box" id="photoUrlInput" placeholder="https://..." />
-      <label class="field-label mt-8" for="photoFileInput">Hoặc tải ảnh từ thiết bị</label>
+      <label class="field-label mt-8" for="photoFileInput">Hoặc chọn ảnh từ thiết bị:</label>
       <input type="file" class="input-box" id="photoFileInput" accept="image/*" />
-      <label class="field-label mt-8" for="photoCaptionInput">Caption dưới ảnh</label>
-      <input type="text" class="input-box" id="photoCaptionInput" maxlength="60" placeholder="Ví dụ: Glowing softly in 2027" />
+      <label class="field-label mt-8" for="photoCaptionInput">Caption dưới ảnh:</label>
+      <input type="text" class="input-box" id="photoCaptionInput" maxlength="60" placeholder="Ví dụ: Glowing softly in 2027 ✨" />
       <div class="modal-actions">
         <button class="btn btn-soft" id="btnRemovePhoto" type="button">Xóa ảnh</button>
         <button class="btn btn-soft" id="btnCancelPhoto" type="button">Hủy</button>
@@ -735,9 +570,8 @@
 
   <div class="modal-backdrop" id="goalModal">
     <div class="modal-box">
-      <div class="sheet-handle"></div>
-      <h3 class="section-title" id="goalModalTitle">Thêm mục tiêu mới</h3>
-      <input type="text" class="input-box mt-10" id="goalTextInput" placeholder="Nhập mục tiêu của bạn..." />
+      <h3 class="script-subheading" id="goalModalTitle">🌸 Thêm mục tiêu mới</h3>
+      <input type="text" class="input-box mt-8" id="goalTextInput" placeholder="Nhập mục tiêu của bạn..." />
       <div class="modal-actions">
         <button class="btn btn-soft" id="btnCancelGoal" type="button">Hủy</button>
         <button class="btn btn-primary" id="btnSaveGoal" type="button">Lưu mục tiêu</button>
@@ -747,16 +581,16 @@
 
   <div class="modal-backdrop" id="routineModal">
     <div class="modal-box">
-      <div class="sheet-handle"></div>
-      <h3 class="section-title">Cài đặt Routine</h3>
-      <label class="field-label">Morning Ritual · Manifest</label>
+      <h3 class="script-subheading">⚙️ Cài đặt Routine</h3>
+      <label class="field-label">☀️ Morning Ritual – Manifest:</label>
       <select class="input-box" id="morningManifestSelect"></select>
-      <label class="field-label mt-8">Giờ nhắc sáng</label>
+      <label class="field-label mt-8">Giờ nhắc sáng (trong app):</label>
       <input type="time" class="input-box" id="morningTimeInput" value="07:00" />
-      <label class="field-label mt-12">Night Ritual · Manifest</label>
+      <label class="field-label mt-12">🌙 Night Ritual – Manifest:</label>
       <select class="input-box" id="nightManifestSelect"></select>
-      <label class="field-label mt-8">Giờ nhắc tối</label>
+      <label class="field-label mt-8">Giờ nhắc tối (trong app):</label>
       <input type="time" class="input-box" id="nightTimeInput" value="22:00" />
+      <p class="muted-sm mt-8">Lưu ý: Trình duyệt di động không hỗ trợ nhắc nền khi app đã đóng. Lịch nhắc sẽ hiển thị khi bạn mở Lumi.</p>
       <div class="modal-actions">
         <button class="btn btn-soft" id="btnCloseRoutine" type="button">Hủy</button>
         <button class="btn btn-primary" id="btnSaveRoutine" type="button">Lưu cài đặt</button>
@@ -764,7 +598,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Đã lưu</div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Đã lưu ♡</div>
 
   <script src="./js/db.js"></script>
   <script src="./js/state.js"></script>
