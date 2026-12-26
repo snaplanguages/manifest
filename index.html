@@ -841,6 +841,18 @@
               </div>
               <input type="range" id="hzVolSlider" min="0" max="1" step="0.02" value="0.22" class="mt-4" />
               <div class="hz-grid" id="hzGrid"></div>
+              <!-- TÙY CHỌN NHẠC NỀN YOUTUBE -->
+              <div class="mt-12" style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px;">
+                <label class="field-label" style="margin-top:0;">Hoặc dán link YouTube nhạc Hz riêng (thay cho sóng âm mặc định):</label>
+                <div class="btn-row" style="flex-wrap:nowrap;">
+                  <input type="url" class="input-box" id="ytUrlInput" placeholder="Dán link youtube.com hoặc youtu.be..." style="padding:8px 12px; font-size:0.84rem;" />
+                  <button class="btn btn-primary btn-sm" id="btnApplyYt" type="button" style="white-space:nowrap;">Áp dụng</button>
+                  <button class="btn btn-soft btn-sm" id="btnClearYt" type="button" title="Xóa link YouTube">✕</button>
+                </div>
+                <div id="ytPlayerWrap" class="mt-8" style="display:none; border-radius:12px; overflow:hidden; border:1px solid var(--border);">
+                  <iframe id="ytIframe" width="100%" height="110" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="display:block;"></iframe>
+                </div>
+              </div>
             </div>
 
             <div class="mt-12">
@@ -1341,6 +1353,7 @@
     (async function initLumi() {
       let state = await LumiDB.loadAppState(DEFAULT_STATE);
       if (!state.hz) state.hz = { activeId: 'hz-432', volume: 0.22 };
+      if (typeof state.ytUrl === 'undefined') state.ytUrl = '';
       if (!state.voiceGender) state.voiceGender = 'female';
       let saveTimer = null, photoTarget = null, goalTarget = null, filterFavOnly = false;
       let selectedTopics = new Set(['bản thân']);
@@ -1919,6 +1932,46 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         autoPickVoiceByGender(state.voiceGender);
       });
       $('hzVolSlider').oninput = (e) => { state.hz.volume = Number(e.target.value); $('hzVolVal').textContent = Math.round(state.hz.volume * 100) + '%'; HzEngine.setVolume(state.hz.volume); scheduleSave(); };
+     function extractYouTubeId(url) {
+        if (!url) return '';
+        const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+        const m = url.match(reg);
+        return m ? m[1] : '';
+      }
+
+      function renderYtPlayer() {
+        const vidId = extractYouTubeId(state.ytUrl);
+        $('ytUrlInput').value = state.ytUrl || '';
+        if (vidId) {
+          $('ytPlayerWrap').style.display = 'block';
+          $('ytIframe').src = `https://www.youtube.com/embed/${vidId}?autoplay=0&loop=1&playlist=${vidId}`;
+        } else {
+          $('ytPlayerWrap').style.display = 'none';
+          $('ytIframe').src = '';
+        }
+      }
+
+      $('btnApplyYt').onclick = () => {
+        const raw = $('ytUrlInput').value.trim();
+        const vidId = extractYouTubeId(raw);
+        if (!vidId) return showToast('Link YouTube chưa đúng định dạng!');
+        state.ytUrl = raw;
+        state.hz.activeId = 'none'; // Tự động tắt sóng Hz mặc định
+        HzEngine.stop();
+        scheduleSave(true);
+        renderHzGrid();
+        renderYtPlayer();
+        showToast('Đã gắn nhạc YouTube! Bấm Play trên video để nghe cùng Manifest.');
+      };
+
+      $('btnClearYt').onclick = () => {
+        state.ytUrl = '';
+        state.hz.activeId = 'hz-432'; // Quay lại mặc định 432 Hz
+        scheduleSave(true);
+        renderHzGrid();
+        renderYtPlayer();
+        showToast('Đã gỡ nhạc YouTube');
+      };
       $('rateSlider').oninput = (e) => $('rateVal').textContent = e.target.value + 'x';
       $('voiceVolSlider').oninput = (e) => $('voiceVolVal').textContent = Math.round(e.target.value * 100) + '%';
       $('pauseSlider').oninput = (e) => $('pauseVal').textContent = e.target.value + 's';
@@ -1995,8 +2048,8 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         }; r.readAsText(f);
       };
 
-      function renderAll() { applyAppearance(); renderHome(); renderBoards(); renderManifestScreen(); renderJournal(); }
-      updateCountdown(); setInterval(updateCountdown, 1000); renderAll();
+     function renderAll() { applyAppearance(); renderHome(); renderBoards(); renderManifestScreen(); renderJournal(); renderYtPlayer(); }
+       updateCountdown(); setInterval(updateCountdown, 1000); renderAll();
       if (!state.userName) setTimeout(() => $('nameModal').classList.add('open'), 400);
     })();
   </script>
