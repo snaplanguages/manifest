@@ -648,6 +648,7 @@
                   <div class="stat-mini"><span>Tổng buổi</span><strong id="totalSessions">0</strong></div>
                   <div class="stat-mini"><span>Chuỗi dài nhất</span><strong id="bestStreak">0</strong></div>
                   <button class="btn btn-primary btn-sm" id="btnCheckInToday" type="button" style="width:100%;">✓ Điểm danh hôm nay</button>
+                <button class="btn btn-soft btn-sm" id="btnResetStreak" type="button" style="width:100%; font-size:0.75rem;">↺ Reset streak</button>
                 </div>
               </div>
             </div>
@@ -1858,6 +1859,14 @@ const checkedToday = state.streak.lastDate === getTodayKey();
        showToast('Đã điểm danh hôm nay ♡');
      }
    };
+      $('btnResetStreak').onclick = async () => {
+        if (await showDialog({ title: 'Reset Streak', message: 'Đặt lại chuỗi ngày, kỷ lục và tổng buổi về 0?', okText: 'Reset' })) {
+          state.streak = { days: 0, best: 0, totalSessions: 0, lastDate: '' };
+          scheduleSave(true);
+          renderHome();
+          showToast('Đã reset streak về 0');
+        }
+      };
       $('btnDrawFortune').onclick = () => { $('fortuneText').textContent = FORTUNES[Math.floor(Math.random()*FORTUNES.length)]; };
       document.querySelectorAll('.mood-btn').forEach((b) => b.onclick = () => { state.mood = b.dataset.mood; scheduleSave(); renderHome(); });
       $('wordInput').oninput = (e) => { state.wordOfYear = e.target.value; $('wordDisplay').textContent = e.target.value || '2027'; scheduleSave(); };
