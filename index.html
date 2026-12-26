@@ -841,16 +841,28 @@
               </div>
               <input type="range" id="hzVolSlider" min="0" max="1" step="0.02" value="0.22" class="mt-4" />
               <div class="hz-grid" id="hzGrid"></div>
-              <!-- TÙY CHỌN NHẠC NỀN YOUTUBE -->
-              <div class="mt-12" style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px;">
-                <label class="field-label" style="margin-top:0;">Hoặc dán link YouTube nhạc Hz riêng (thay cho sóng âm mặc định):</label>
-                <div class="btn-row" style="flex-wrap:nowrap;">
-                  <input type="url" class="input-box" id="ytUrlInput" placeholder="Dán link youtube.com hoặc youtu.be..." style="padding:8px 12px; font-size:0.84rem;" />
-                  <button class="btn btn-primary btn-sm" id="btnApplyYt" type="button" style="white-space:nowrap;">Áp dụng</button>
-                  <button class="btn btn-soft btn-sm" id="btnClearYt" type="button" title="Xóa link YouTube">✕</button>
+              <!-- TÙY CHỌN NHẠC NỀN YOUTUBE (GỌN HƠN) -->
+              <div class="mt-10" id="ytBox" style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+                <div class="row-between" style="flex-wrap:nowrap; gap:8px;">
+                  <div style="min-width:0;">
+                    <strong style="font-size:0.86rem; display:block;">🎵 Nhạc nền YouTube riêng</strong>
+                    <small id="ytStatusText" class="muted-sm">Chưa gắn link (đang dùng sóng Hz)</small>
+                  </div>
+                  <div class="btn-row" style="flex-wrap:nowrap; gap:6px;">
+                    <button class="btn btn-soft btn-sm" id="btnToggleYtInput" type="button" style="white-space:nowrap;">＋ Gắn link</button>
+                    <button class="btn btn-danger btn-sm" id="btnClearYt" type="button" style="display:none; padding:0 10px;" title="Gỡ link">Gỡ</button>
+                  </div>
                 </div>
+
+                <!-- Ô nhập ẩn gọn, bấm "Gắn link / Đổi link" mới xổ ra -->
+                <div id="ytInputRow" class="btn-row mt-8" style="display:none; flex-wrap:nowrap; gap:6px;">
+                  <input type="url" class="input-box" id="ytUrlInput" placeholder="Dán link youtube.com hoặc youtu.be..." style="padding:8px 12px; font-size:0.84rem;" />
+                  <button class="btn btn-primary btn-sm" id="btnApplyYt" type="button" style="white-space:nowrap;">Lưu</button>
+                </div>
+
+                <!-- Khung phát nhỏ gọn -->
                 <div id="ytPlayerWrap" class="mt-8" style="display:none; border-radius:12px; overflow:hidden; border:1px solid var(--border);">
-                  <iframe id="ytIframe" width="100%" height="110" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="display:block;"></iframe>
+                  <iframe id="ytIframe" width="100%" height="90" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="display:block;"></iframe>
                 </div>
               </div>
             </div>
@@ -1945,32 +1957,46 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         if (vidId) {
           $('ytPlayerWrap').style.display = 'block';
           $('ytIframe').src = `https://www.youtube.com/embed/${vidId}?autoplay=0&loop=1&playlist=${vidId}`;
+          $('ytStatusText').textContent = 'Đã gắn link · Bấm Play trên khung dưới để nghe nền';
+          $('btnToggleYtInput').textContent = 'Đổi link';
+          $('btnClearYt').style.display = 'inline-flex';
+          $('ytInputRow').style.display = 'none';
         } else {
           $('ytPlayerWrap').style.display = 'none';
           $('ytIframe').src = '';
+          $('ytStatusText').textContent = 'Chưa gắn link (đang dùng sóng Hz mặc định)';
+          $('btnToggleYtInput').textContent = '＋ Gắn link';
+          $('btnClearYt').style.display = 'none';
         }
       }
+
+      $('btnToggleYtInput').onclick = () => {
+        const row = $('ytInputRow');
+        const opening = row.style.display === 'none';
+        row.style.display = opening ? 'flex' : 'none';
+        if (opening) setTimeout(() => $('ytUrlInput').focus(), 50);
+      };
 
       $('btnApplyYt').onclick = () => {
         const raw = $('ytUrlInput').value.trim();
         const vidId = extractYouTubeId(raw);
         if (!vidId) return showToast('Link YouTube chưa đúng định dạng!');
         state.ytUrl = raw;
-        state.hz.activeId = 'none'; // Tự động tắt sóng Hz mặc định
+        state.hz.activeId = 'none';
         HzEngine.stop();
         scheduleSave(true);
         renderHzGrid();
         renderYtPlayer();
-        showToast('Đã gắn nhạc YouTube! Bấm Play trên video để nghe cùng Manifest.');
+        showToast('Đã gắn nhạc YouTube!');
       };
 
       $('btnClearYt').onclick = () => {
         state.ytUrl = '';
-        state.hz.activeId = 'hz-432'; // Quay lại mặc định 432 Hz
+        state.hz.activeId = 'hz-432';
         scheduleSave(true);
         renderHzGrid();
         renderYtPlayer();
-        showToast('Đã gỡ nhạc YouTube');
+        showToast('Đã gỡ nhạc YouTube, quay lại 432 Hz');
       };
       $('rateSlider').oninput = (e) => $('rateVal').textContent = e.target.value + 'x';
       $('voiceVolSlider').oninput = (e) => $('voiceVolVal').textContent = Math.round(e.target.value * 100) + '%';
