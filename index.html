@@ -1730,6 +1730,7 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         else stopPlayer();
       }
       function startPlayer(mf, startIdx = 0) {
+        if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
         if (!mf || !mf.lines?.length) return showToast('Bản manifest chưa có câu nào');
         stopPlayer();
         curLines = mf.lines.map((l) => l.trim()).filter(Boolean);
