@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"> 
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -16,10 +16,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet" />
 
   <style>
-    /* =====================================================
-       LUMI DESIGN SYSTEM – UNIFIED SINGLE FILE
-       Mobile + Laptop + Sidebar/Bottom Nav + Custom Popups
-    ===================================================== */
     :root {
       --bg: #FFF7FA;
       --primary: #FFD6E4;
@@ -39,6 +35,12 @@
       --font-script: 'Dancing Script', 'Segoe Print', cursive;
       --nav-h: 68px;
       --sidebar-w: 240px;
+
+      --mood-happy: #FFB5C8;
+      --mood-peace: #BFE7D4;
+      --mood-excited: #FFD88A;
+      --mood-touched: #D6C4FF;
+      --mood-rest: #C4DEF8;
     }
 
     body[data-theme="lilac"] {
@@ -78,32 +80,19 @@
       animation: none !important; transition: none !important;
     }
 
-    /* SHELL LAYOUT */
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* SIDEBAR FOR LAPTOP/DESKTOP */
-    .app-sidebar {
-      display: none;
-    }
+    .app-shell { display: flex; min-height: 100vh; }
+    .app-sidebar { display: none; }
     .app-content-wrap {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
+      flex: 1; min-width: 0; display: flex; flex-direction: column;
       padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 96px);
     }
 
-    /* TOPBAR */
     .app-topbar {
       position: sticky; top: 0; z-index: 80;
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
       background: rgba(255, 247, 250, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     body[data-theme="lilac"] .app-topbar { background: rgba(248, 245, 254, 0.88); }
@@ -134,13 +123,11 @@
     }
     .help-icon-btn:hover { background: var(--primary); color: var(--text-main); transform: scale(1.05); }
 
-    /* MAIN */
     .app-main { width: 100%; max-width: 1120px; margin: 0 auto; padding: 16px; }
     .screen { display: none; }
     .screen.active { display: block; animation: fadeIn 220ms ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* TYPOGRAPHY */
     .script-heading {
       font-family: var(--font-script); font-size: clamp(1.95rem, 4.5vw, 2.75rem);
       color: var(--text-main); line-height: 1.15; font-weight: 700;
@@ -156,7 +143,6 @@
     .card-head, .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .row-center { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
-    /* CARDS */
     .soft-card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius-card); padding: 20px;
@@ -167,7 +153,7 @@
       align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    /* HERO */
+    /* HERO & MODERN CLOCK WIDGET */
     .hero-card {
       position: relative; overflow: hidden; text-align: center;
       background: linear-gradient(150deg, var(--card) 0%, var(--cream) 55%, var(--lavender) 100%);
@@ -182,22 +168,38 @@
       border-radius: var(--radius-pill); margin-bottom: 8px;
     }
     .hero-subtitle { font-size: 0.9rem; color: var(--text-soft); margin: 6px 0 16px; }
+
+    .clock-bar {
+      display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+      background: rgba(255,255,255,0.9); border: 1px solid var(--border);
+      border-radius: var(--radius-pill); padding: 6px 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .clock-live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(216,120,156,0.2);
+    }
+    .clock-time { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.95rem; color: var(--text-main); }
+    .clock-sep { color: var(--text-soft); font-size: 0.8rem; }
+    .clock-date { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); }
+
     .countdown-card {
-      background: rgba(255,255,255,0.8); border: 1px solid var(--border);
-      border-radius: 18px; padding: 12px 16px; max-width: 440px; margin: 0 auto 14px;
+      background: rgba(255,255,255,0.82); border: 1px solid var(--border);
+      border-radius: 20px; padding: 14px 16px; max-width: 460px; margin: 0 auto 14px;
     }
     .countdown-grid { display: flex; justify-content: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-    .time-box { min-width: 60px; padding: 8px 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-    .time-box span { display: block; font-size: 1.2rem; font-weight: 800; color: var(--text-main); }
-    .time-box small { font-size: 0.68rem; color: var(--text-soft); }
+    .time-box {
+      min-width: 64px; padding: 8px 10px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+    }
+    .time-box span { display: block; font-size: 1.24rem; font-weight: 800; color: var(--text-main); font-variant-numeric: tabular-nums; }
+    .time-box small { font-size: 0.68rem; color: var(--text-soft); font-weight: 600; }
     .overall-progress-wrap { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto; }
 
-    /* PROGRESS */
     .progress-track { flex: 1; width: 100%; height: 8px; background: var(--primary); border-radius: 99px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 99px; transition: width 260ms ease; }
     .progress-text { font-size: 0.8rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
 
-    /* AFFIRMATION & STREAK RING WITH FLAME */
     .affirmation-quote {
       font-family: var(--font-script); font-size: 1.55rem; line-height: 1.35;
       color: var(--text-main); margin: 12px 0 14px;
@@ -206,29 +208,15 @@
       display: flex; align-items: center; justify-content: center; gap: 18px;
       margin: 12px 0 14px; flex-wrap: wrap;
     }
-    .streak-ring-box {
-      position: relative; width: 112px; height: 112px; flex-shrink: 0;
-      display: grid; place-items: center;
-    }
-    .streak-ring-svg {
-      width: 112px; height: 112px; transform: rotate(-90deg);
-    }
+    .streak-ring-box { position: relative; width: 112px; height: 112px; flex-shrink: 0; display: grid; place-items: center; }
+    .streak-ring-svg { width: 112px; height: 112px; transform: rotate(-90deg); }
     .streak-ring-bg { fill: none; stroke: var(--primary); stroke-width: 9; opacity: 0.65; }
-    .streak-ring-prog {
-      fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round;
-      transition: stroke-dashoffset 450ms ease;
-    }
-    .streak-ring-center {
-      position: absolute; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-    }
+    .streak-ring-prog { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 450ms ease; }
+    .streak-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
     .streak-flame-svg { width: 22px; height: 22px; color: #ff7a45; margin-bottom: -2px; }
     .streak-ring-center strong { font-size: 1.55rem; font-weight: 800; line-height: 1.1; color: var(--text-main); }
     .streak-ring-center small { font-size: 0.66rem; color: var(--text-soft); font-weight: 600; }
-
-    .streak-stats-col {
-      display: flex; flex-direction: column; gap: 8px; text-align: left; min-width: 130px;
-    }
+    .streak-stats-col { display: flex; flex-direction: column; gap: 8px; text-align: left; min-width: 145px; }
     .stat-mini {
       background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
       padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -236,7 +224,6 @@
     .stat-mini span { font-size: 0.78rem; color: var(--text-soft); }
     .stat-mini strong { font-size: 1rem; color: var(--accent); font-weight: 800; }
 
-    /* GRIDS */
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 640px) {
@@ -244,7 +231,6 @@
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
-    /* ROUTINE */
     .routine-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
     @media (min-width: 640px) { .routine-grid { grid-template-columns: repeat(2, 1fr); } }
     .routine-box {
@@ -252,7 +238,6 @@
       padding: 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
     }
 
-    /* MOOD – CUSTOM SVG ICONS (100% consistent across Phone & Laptop) */
     .mood-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
     .mood-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -265,11 +250,46 @@
     .mood-btn.selected { border-color: var(--accent); background: var(--primary); color: var(--text-main); transform: translateY(-2px); }
     .mood-btn.selected small { color: var(--text-main); }
 
-    .pomo-time { font-size: 2rem; font-weight: 800; color: var(--text-main); }
+    .pomo-time { font-size: 2rem; font-weight: 800; color: var(--text-main); font-variant-numeric: tabular-nums; }
     .fortune-text { font-family: var(--font-script); font-size: 1.35rem; color: var(--text-main); line-height: 1.35; }
     .word-display { font-family: var(--font-script); font-size: 2.3rem; color: var(--accent); line-height: 1.1; }
 
-    /* BUTTONS & INPUTS */
+    /* MOOD CALENDAR */
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .cal-legend-item {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.76rem; font-weight: 600; color: var(--text-soft);
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-pill);
+      padding: 4px 10px;
+    }
+    .cal-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .cal-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+      text-align: center; font-size: 0.74rem; font-weight: 700; color: var(--text-soft);
+      margin-top: 12px; margin-bottom: 6px;
+    }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-day {
+      aspect-ratio: 1 / 1; min-height: 44px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      cursor: pointer; position: relative; transition: transform 140ms ease, border-color 140ms ease;
+      font-family: var(--font-body); color: var(--text-main);
+    }
+    .cal-day:hover:not(.empty) { transform: translateY(-2px); border-color: var(--accent); }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.today { box-shadow: inset 0 0 0 2px var(--accent); font-weight: 800; }
+    .cal-day.selected { outline: 2px solid var(--text-main); outline-offset: -2px; }
+    .cal-day-num { font-size: 0.84rem; font-weight: 700; line-height: 1; }
+    .cal-day-tag { font-size: 0.6rem; font-weight: 700; opacity: 0.82; line-height: 1; }
+    .cal-summary-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px;
+    }
+    .cal-stat {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem;
+    }
+
     .btn {
       min-height: 40px; padding: 0 18px; border-radius: var(--radius-pill); border: none;
       font-family: var(--font-body); font-size: 0.85rem; font-weight: 600;
@@ -307,7 +327,6 @@
     }
     .chip.active { background: var(--primary); color: var(--text-main); border-color: transparent; font-weight: 600; }
 
-    /* BOARDS */
     .board-switcher { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
     .board-pill {
       min-height: 40px; padding: 0 16px; border-radius: 16px; white-space: nowrap;
@@ -363,7 +382,6 @@
     .icon-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--text-soft); cursor: pointer; font-size: 0.76rem; display: grid; place-items: center; }
     .icon-btn-lg { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--text-main); cursor: pointer; font-size: 0.95rem; display: grid; place-items: center; }
 
-    /* MANIFEST & HZ FREQUENCY */
     .manifest-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
     @media (min-width: 720px) { .manifest-list { grid-template-columns: repeat(2, 1fr); } }
     .manifest-item { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm); }
@@ -381,14 +399,8 @@
     .hz-card small { font-size: 0.74rem; color: var(--text-soft); }
     .hz-pill { font-size: 0.68rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
 
-    .gender-toggle {
-      display: inline-flex; background: var(--bg); border: 1px solid var(--border);
-      border-radius: var(--radius-pill); padding: 3px; gap: 4px;
-    }
-    .gender-btn {
-      border: none; background: transparent; padding: 6px 14px; border-radius: var(--radius-pill);
-      font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--text-soft); cursor: pointer;
-    }
+    .gender-toggle { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 3px; gap: 4px; }
+    .gender-btn { border: none; background: transparent; padding: 6px 14px; border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--text-soft); cursor: pointer; }
     .gender-btn.active { background: var(--accent); color: #fff; }
 
     .lines-editor { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
@@ -402,7 +414,6 @@
     .wave-bars.active span:nth-child(3) { animation-delay: 0.3s; height: 16px; }
     @keyframes waveBounce { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
 
-    /* JOURNAL */
     .sub-tabs {
       display: flex; gap: 6px; overflow-x: auto; padding: 5px;
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -428,16 +439,10 @@
     .entry-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 8px; }
     .badge-soft { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--primary); padding: 4px 10px; border-radius: 99px; display: inline-block; }
 
-    /* SETTINGS */
     .theme-swatches { display: flex; gap: 12px; flex-wrap: wrap; }
-    .swatch-btn {
-      width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--card);
-      box-shadow: 0 0 0 1.5px var(--border); cursor: pointer;
-    }
+    .swatch-btn { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 1.5px var(--border); cursor: pointer; }
     .swatch-btn.active { box-shadow: 0 0 0 2.5px var(--accent); transform: scale(1.08); }
-    .install-steps { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; margin-bottom: 6px; color: var(--text-soft); }
 
-    /* MINI PLAYER & FAB */
     .mini-player {
       position: fixed; left: 12px; right: 12px; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px);
       z-index: 95; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
@@ -463,7 +468,6 @@
     }
     .fab-main { background: var(--accent); color: #fff; border: none; font-size: 1.25rem; }
 
-    /* MOBILE BOTTOM NAV */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
       height: calc(var(--nav-h) + env(safe-area-inset-bottom));
@@ -480,35 +484,20 @@
     .nav-tab-btn svg { width: 22px; height: 22px; }
     .nav-tab-btn.active { color: var(--accent); }
 
-    /* DESKTOP / LAPTOP (>= 960px): SHOW SIDEBAR + HIDE MOBILE BOTTOM BAR */
     @media (min-width: 960px) {
       .app-sidebar {
-        display: flex; flex-direction: column;
-        width: var(--sidebar-w); flex-shrink: 0;
-        position: sticky; top: 0; height: 100vh;
-        padding: 24px 16px;
+        display: flex; flex-direction: column; width: var(--sidebar-w); flex-shrink: 0;
+        position: sticky; top: 0; height: 100vh; padding: 24px 16px;
         background: var(--card); border-right: 1px solid var(--border);
       }
-      .sidebar-brand {
-        display: flex; align-items: center; gap: 10px;
-        margin-bottom: 28px; padding: 0 8px;
-      }
-      .brand-mark {
-        width: 40px; height: 40px; border-radius: 13px;
-        background: var(--primary); color: var(--accent);
-        display: grid; place-items: center; font-weight: 800; font-size: 1.1rem;
-      }
+      .sidebar-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; padding: 0 8px; }
+      .brand-mark { width: 40px; height: 40px; border-radius: 13px; background: var(--primary); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; }
       .brand-name { display: block; font-size: 1.05rem; font-weight: 800; color: var(--text-main); }
       .brand-sub { font-size: 0.72rem; color: var(--text-soft); }
-
       .sidebar-nav { display: flex; flex-direction: column; gap: 6px; }
-      .sidebar-nav .nav-tab-btn {
-        flex-direction: row; justify-content: flex-start; gap: 12px;
-        padding: 12px 14px; border-radius: 14px; font-size: 0.9rem; text-align: left;
-      }
+      .sidebar-nav .nav-tab-btn { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; font-size: 0.9rem; text-align: left; }
       .sidebar-nav .nav-tab-btn:hover { background: var(--bg); color: var(--text-main); }
       .sidebar-nav .nav-tab-btn.active { background: var(--primary); color: var(--text-main); font-weight: 700; }
-
       .bottom-nav { display: none; }
       .app-content-wrap { padding-bottom: 48px; }
       .app-topbar { padding: 12px 28px; }
@@ -517,7 +506,6 @@
       .fab-dock { right: 24px; bottom: 24px; }
     }
 
-    /* MODALS / POPUPS */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 200; display: none;
       align-items: flex-end; justify-content: center;
@@ -536,6 +524,16 @@
       .modal-box { border-radius: 24px; padding: 24px; }
     }
 
+    .mood-picker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+    .mood-pick-card {
+      border: 1.5px solid var(--border); background: var(--bg); border-radius: 16px;
+      padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; font-family: var(--font-body); color: var(--text-main);
+    }
+    .mood-pick-card.active { border-color: var(--accent); background: var(--primary); }
+    .mood-pick-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.85); box-shadow: var(--shadow-sm); }
+    .mood-pick-card small { font-size: 0.7rem; font-weight: 700; }
+
     .help-item { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; font-size: 0.85rem; }
     .help-item strong { color: var(--text-main); display: block; margin-bottom: 4px; }
 
@@ -553,7 +551,6 @@
   <canvas id="confetti-canvas"></canvas>
 
   <div class="app-shell">
-    <!-- SIDEBAR TRÊN LAPTOP (Home / Boards / Manifest / Journal / More) -->
     <aside class="app-sidebar" aria-label="Điều hướng máy tính">
       <div class="sidebar-brand">
         <div class="brand-mark">✦</div>
@@ -586,12 +583,11 @@
       </nav>
     </aside>
 
-    <!-- PHẦN NỘI DUNG CHÍNH -->
     <div class="app-content-wrap">
       <header class="app-topbar">
         <div class="topbar-left">
           <button class="user-pill" id="btnEditName" type="button">
-            <span>✨</span>
+            <span>✦</span>
             <span id="topGreeting">Lumi · Chào bạn yêu</span>
           </button>
         </div>
@@ -608,6 +604,14 @@
             <div class="hero-badge">My 2027 Manifest Studio</div>
             <h1 class="script-heading" id="homeGreetingTitle">Chào bạn yêu ♡</h1>
             <p class="hero-subtitle">2027 – The year I grow gently and become my best self.</p>
+
+            <div class="clock-bar" aria-live="off">
+              <span class="clock-live-dot" aria-hidden="true"></span>
+              <span class="clock-time" id="liveClockTime">--:--:--</span>
+              <span class="clock-sep">•</span>
+              <span class="clock-date" id="liveClockDate">Đang tải...</span>
+            </div>
+
             <div class="countdown-card">
               <div class="label-sm" id="countdownLabel">Đếm ngược đến 01/01/2027</div>
               <div class="countdown-grid" id="countdownDisplay"></div>
@@ -626,7 +630,6 @@
               <button class="btn btn-soft btn-sm" id="btnNewAffirmation" type="button">↻ Đổi câu khác</button>
             </div>
 
-            <!-- STREAK VÒNG TRÒN + NGỌN LỬA -->
             <div class="soft-card">
               <div class="card-head">
                 <div class="label-sm">Streak nhẹ nhàng</div>
@@ -648,7 +651,7 @@
                   <div class="stat-mini"><span>Tổng buổi</span><strong id="totalSessions">0</strong></div>
                   <div class="stat-mini"><span>Chuỗi dài nhất</span><strong id="bestStreak">0</strong></div>
                   <button class="btn btn-primary btn-sm" id="btnCheckInToday" type="button" style="width:100%;">✓ Điểm danh hôm nay</button>
-                <button class="btn btn-soft btn-sm" id="btnResetStreak" type="button" style="width:100%; font-size:0.75rem;">↺ Reset streak</button>
+                  <button class="btn btn-soft btn-sm" id="btnResetStreak" type="button" style="width:100%; font-size:0.75rem;">↺ Reset streak</button>
                 </div>
               </div>
             </div>
@@ -674,7 +677,6 @@
           </div>
 
           <div class="grid-3">
-            <!-- MOOD SVG ICONS (Không lỗi font trên Laptop) -->
             <div class="soft-card center-card">
               <div class="label-sm">Tâm trạng hôm nay</div>
               <div class="mood-list" id="moodList">
@@ -718,6 +720,28 @@
             </div>
           </div>
 
+          <!-- LỊCH TÂM TRẠNG THEO MÀU SẮC -->
+          <div class="soft-card" id="moodCalendarCard">
+            <div class="card-head">
+              <div>
+                <h2 class="script-subheading">Lịch Tâm Trạng</h2>
+                <p class="muted-sm" id="calMonthLabel">Tháng 12 / 2026 · Chạm vào từng ngày để xem hoặc đổi màu cảm xúc</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-soft btn-sm" id="btnCalPrev" type="button">‹ Tháng trước</button>
+                <button class="btn btn-soft btn-sm" id="btnCalToday" type="button">Hôm nay</button>
+                <button class="btn btn-soft btn-sm" id="btnCalNext" type="button">Tháng sau ›</button>
+              </div>
+            </div>
+
+            <div class="cal-legend mt-10" id="calLegend"></div>
+            <div class="cal-weekdays">
+              <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+            </div>
+            <div class="cal-grid" id="moodCalendarGrid"></div>
+            <div class="cal-summary-strip" id="moodCalendarStats"></div>
+          </div>
+
           <div class="soft-card center-card">
             <div class="label-sm">My 2027 Word</div>
             <div class="word-display" id="wordDisplay">Bloom</div>
@@ -744,7 +768,7 @@
           <div class="board-grid" id="boardGrid"></div>
         </section>
 
-        <!-- TAB 3: MANIFEST STUDIO (HZ THẾ VÀO NHẠC NỀN + CHỌN GIỌNG NAM/NỮ) -->
+        <!-- TAB 3: MANIFEST STUDIO -->
         <section class="screen" id="screen-manifest">
           <div class="screen-header">
             <h2 class="script-heading">Manifest Studio</h2>
@@ -776,7 +800,6 @@
 
           <div class="manifest-list" id="manifestList"></div>
 
-          <!-- MANIFEST PLAYER + TẦN SỐ HZ (THẾ VÀO NHẠC NỀN) -->
           <div class="soft-card" id="manifestPlayerCard">
             <div class="card-head">
               <div>
@@ -788,7 +811,6 @@
               </div>
             </div>
 
-            <!-- Chọn giọng Nam / Nữ nhẹ nhàng -->
             <div class="grid-2 mt-12">
               <div>
                 <label class="field-label">Phong cách giọng đọc (Nam / Nữ):</label>
@@ -796,7 +818,7 @@
                   <button type="button" class="gender-btn active" data-gender="female">Giọng Nữ dịu</button>
                   <button type="button" class="gender-btn" data-gender="male">Giọng Nam trầm</button>
                 </div>
-                <label class="field-label mt-8" for="voiceSelect">Chọn giọng có sẵn trên thiết bị (ưu tiên giọng nhẹ nhàng):</label>
+                <label class="field-label mt-8" for="voiceSelect">Chọn giọng có sẵn trên thiết bị:</label>
                 <select class="input-box" id="voiceSelect"></select>
               </div>
 
@@ -820,7 +842,7 @@
 
             <div class="grid-3 mt-10">
               <div>
-                <label class="field-label">Tốc độ đọc (chậm dịu): <span id="rateVal">0.85x</span></label>
+                <label class="field-label">Tốc độ đọc: <span id="rateVal">0.85x</span></label>
                 <input type="range" id="rateSlider" min="0.6" max="1.3" step="0.05" value="0.85" />
               </div>
               <div>
@@ -833,7 +855,6 @@
               </div>
             </div>
 
-            <!-- TẦN SỐ HZ THAY THẾ HOÀN TOÀN NHẠC NỀN -->
             <div class="mt-12" style="border-top:1px solid var(--border); padding-top:12px;">
               <div class="row-between">
                 <label class="field-label" style="margin:0;">Tần số Hz thư giãn (phát nền trực tiếp):</label>
@@ -841,30 +862,27 @@
               </div>
               <input type="range" id="hzVolSlider" min="0" max="1" step="0.02" value="0.22" class="mt-4" />
               <div class="hz-grid" id="hzGrid"></div>
-             <div class="mt-10" id="ytBox" style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
-  <div class="row-between" style="gap:8px;">
-    <div style="min-width:0;">
-      <strong style="font-size:0.86rem; display:block;">🎵 Nhạc nền YouTube</strong>
-      <small id="ytStatusText" class="muted-sm">Chưa gắn link (đang dùng sóng Hz)</small>
-    </div>
-    <div class="btn-row" style="gap:6px;">
-      <!-- Nút phát nhỏ nổi ra ngoài -->
-      <button class="btn btn-primary btn-sm" id="btnYtPlayToggle" type="button" style="display:none;">▶ Phát</button>
-      <button class="btn btn-soft btn-sm" id="btnToggleYtInput" type="button">＋ Gắn link</button>
-      <button class="btn btn-danger btn-sm" id="btnClearYt" type="button" style="display:none; padding:0 10px;">Gỡ</button>
-    </div>
-  </div>
-
-  <div id="ytInputRow" class="btn-row mt-8" style="display:none; gap:6px;">
-    <input type="url" class="input-box" id="ytUrlInput" placeholder="Dán link youtube.com hoặc youtu.be..." style="padding:8px 12px; font-size:0.84rem;" />
-    <button class="btn btn-primary btn-sm" id="btnApplyYt" type="button">Lưu</button>
-  </div>
-
-  <div id="ytPlayerWrap" style="width:1px; height:1px; overflow:hidden; opacity:0.01; pointer-events:none;">
-    <div id="ytApiMount"></div>
-  </div>
-</div>
-              
+              <div class="mt-10" id="ytBox" style="background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:10px 12px;">
+                <div class="row-between" style="gap:8px;">
+                  <div style="min-width:0;">
+                    <strong style="font-size:0.86rem; display:block;">🎵 Nhạc nền YouTube</strong>
+                    <small id="ytStatusText" class="muted-sm">Chưa gắn link (đang dùng sóng Hz)</small>
+                  </div>
+                  <div class="btn-row" style="gap:6px;">
+                    <button class="btn btn-primary btn-sm" id="btnYtPlayToggle" type="button" style="display:none;">▶ Phát</button>
+                    <button class="btn btn-soft btn-sm" id="btnToggleYtInput" type="button">＋ Gắn link</button>
+                    <button class="btn btn-danger btn-sm" id="btnClearYt" type="button" style="display:none; padding:0 10px;">Gỡ</button>
+                  </div>
+                </div>
+                <div id="ytInputRow" class="btn-row mt-8" style="display:none; gap:6px;">
+                  <input type="url" class="input-box" id="ytUrlInput" placeholder="Dán link youtube.com hoặc youtu.be..." style="padding:8px 12px; font-size:0.84rem;" />
+                  <button class="btn btn-primary btn-sm" id="btnApplyYt" type="button">Lưu</button>
+                </div>
+                <div id="ytPlayerWrap" style="width:1px; height:1px; overflow:hidden; opacity:0.01; pointer-events:none;">
+                  <div id="ytApiMount"></div>
+                </div>
+              </div>
+            </div>
 
             <div class="mt-12">
               <div class="progress-track"><div class="progress-fill" id="playerProgressBar"></div></div>
@@ -884,7 +902,6 @@
             <div id="manifestLinesEditor" class="lines-editor"></div>
           </div>
 
-          <!-- TRÌNH TẠO PROMPT CHATGPT -->
           <div class="soft-card" id="promptBuilderCard">
             <div class="card-head">
               <h3 class="script-subheading">Tạo lời manifest bằng ChatGPT</h3>
@@ -1054,7 +1071,6 @@
     </div>
   </div>
 
-  <!-- MINI PLAYER -->
   <div class="mini-player" id="miniPlayer" hidden>
     <div class="mini-player-left">
       <div class="wave-bars" id="miniWaveBars" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -1069,7 +1085,6 @@
     </div>
   </div>
 
-  <!-- FAB DOCK -->
   <div class="fab-dock collapsed" id="fabDock">
     <div class="fab-items">
       <button class="fab-btn" id="btnSaveAll" type="button" title="Lưu thay đổi">💾</button>
@@ -1079,7 +1094,6 @@
     <button class="fab-btn fab-main" id="btnFabToggle" type="button">＋</button>
   </div>
 
-  <!-- BOTTOM NAV (CHỈ HIỆN TRÊN ĐIỆN THOẠI) -->
   <nav class="bottom-nav" aria-label="Điều hướng di động">
     <button class="nav-tab-btn active" data-screen="screen-home" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>
@@ -1103,7 +1117,26 @@
     </button>
   </nav>
 
-  <!-- CUSTOM POPUPS (THAY THẾ HOÀN TOÀN ALERT / CONFIRM / PROMPT MẶC ĐỊNH) -->
+  <!-- CUSTOM MOOD POPUP (KHI CHƯA CHỌN HOẶC BẤM VÀO NGÀY TRÊN LỊCH) -->
+  <div class="modal-backdrop" id="moodPromptModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3 class="script-subheading" id="moodPromptTitle">Hôm nay bạn cảm thấy thế nào?</h3>
+        <span class="badge-soft" id="moodPromptDateBadge"></span>
+      </div>
+      <p class="muted-sm mt-8" id="moodPromptDesc">Chọn một màu sắc đại diện cho cảm xúc để Lumi lưu vào Lịch Tâm Trạng nhé.</p>
+      <div class="mood-picker-grid" id="moodPromptGrid"></div>
+      <label class="field-label mt-12" for="moodPromptNote">Ghi chú ngắn (tùy chọn):</label>
+      <input type="text" class="input-box" id="moodPromptNote" maxlength="100" placeholder="Ví dụ: Một ngày nắng đẹp, đọc sách nhẹ nhàng..." />
+      <div class="modal-actions">
+        <button class="btn btn-danger btn-sm" id="btnClearDayMood" type="button" style="margin-right:auto;">Xóa màu ngày này</button>
+        <button class="btn btn-soft" id="btnSkipMoodPrompt" type="button">Để sau</button>
+        <button class="btn btn-primary" id="btnSaveMoodPrompt" type="button">Lưu cảm xúc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM DIALOG -->
   <div class="modal-backdrop" id="uiDialogModal">
     <div class="modal-box">
       <h3 class="script-subheading" id="uiDialogTitle">Xác nhận</h3>
@@ -1116,22 +1149,20 @@
     </div>
   </div>
 
-  <!-- POPUP HƯỚNG DẪN (ẨN GỌN, CHỈ HIỆN KHI BẤM ?) -->
   <div class="modal-backdrop" id="helpModal">
     <div class="modal-box">
       <h3 class="script-subheading">Hướng dẫn sử dụng Lumi</h3>
       <div class="help-item">
-        <strong>1. Nghe nền & Giọng đọc tự nhiên</strong>
-        Chọn <b>Giọng Nữ dịu</b> hoặc <b>Giọng Nam trầm</b> trong Manifest Studio. Trình duyệt sẽ ưu tiên chọn giọng tiếng Việt tự nhiên (như Google, Linh, An, HoaiMy, NamMinh) và điều chỉnh tốc độ/cao độ dịu nhẹ. Trên iPhone/Android, trình duyệt có thể tạm dừng giọng đọc khi khóa màn hình.
+        <strong>1. Lịch Tâm Trạng & Popup nhắc nhẹ</strong>
+        Mỗi ngày đều được lưu màu cảm xúc vào Lịch Tâm Trạng trên tab Home. Nếu hôm nay chưa chọn cảm xúc, Lumi sẽ hiện popup tùy chỉnh (không dùng hộp thoại mặc định của trình duyệt) để bạn chọn màu và ghi chú.
       </div>
       <div class="help-item">
-        <strong>2. Tần số Hz phát nền</strong>
-        Tần số 432 Hz, 520 Hz, 528 Hz, 639 Hz và 741 Hz được tạo trực tiếp bằng Web Audio API nên chạy mượt offline, không cần tải file MP3 nặng.
+        <strong>2. Giọng đọc & Tần số Hz</strong>
+        Chọn Giọng Nữ dịu hoặc Giọng Nam trầm trong Manifest Studio, kết hợp sóng Hz Web Audio API chạy mượt không cần tải file nặng.
       </div>
       <div class="help-item">
-        <strong>3. Cài đặt lên điện thoại / máy tính</strong>
-        <br/>• <b>iPhone (Safari):</b> Chia sẻ → Thêm vào Màn hình chính.
-        <br/>• <b>Android / Laptop (Chrome, Edge):</b> Menu → Cài đặt ứng dụng Lumi.
+        <strong>3. Cài đặt lên màn hình chính</strong>
+        iPhone (Safari): Chia sẻ → Thêm vào Màn hình chính. Android / Laptop: Menu → Cài đặt ứng dụng Lumi.
       </div>
       <div class="modal-actions">
         <button class="btn btn-primary" id="btnCloseHelp" type="button">Đã hiểu</button>
@@ -1139,7 +1170,6 @@
     </div>
   </div>
 
-  <!-- NAME / PHOTO / GOAL / ROUTINE MODALS -->
   <div class="modal-backdrop" id="nameModal">
     <div class="modal-box">
       <h3 class="script-subheading">Chào mừng đến với Lumi</h3>
@@ -1201,7 +1231,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Đã lưu</div>
 
   <script>
-    /* ================= 1. DB ================= */
     const LumiDB = (() => {
       const DB_NAME = 'lumi_manifest_studio_db', DB_VERSION = 1;
       let dbInstance = null;
@@ -1239,8 +1268,14 @@
       return { loadAppState, saveAppState };
     })();
 
-    /* ================= 2. STATE ================= */
     const THEME_COLORS = { pink: '#ffd6e4', lilac: '#e6dbff', matcha: '#d5f2de', sky: '#d4ecff', peach: '#ffe2cc' };
+    const MOOD_META = [
+      { key: 'Hạnh phúc', label: 'Vui vẻ', short: 'Vui', color: '#FFB5C8' },
+      { key: 'Bình yên', label: 'Bình yên', short: 'Yên', color: '#BFE7D4' },
+      { key: 'Hào hứng', label: 'Hào hứng', short: 'Hứng', color: '#FFD88A' },
+      { key: 'Xúc động', label: 'Xúc động', short: 'Cảm', color: '#D6C4FF' },
+      { key: 'Cần nghỉ', label: 'Cần nghỉ', short: 'Nghỉ', color: '#C4DEF8' }
+    ];
     const DAILY_AFFIRMATIONS = [
       '“I am becoming the happiest, healthiest version of myself.”',
       '“Good things are quietly finding their way to me in 2027.”',
@@ -1279,12 +1314,13 @@
     }
 
     const DEFAULT_STATE = {
-      version: 5,
+      version: 6,
       userName: '',
       theme: 'pink',
       customColor: '',
       scriptFont: 'Dancing Script',
       mood: '',
+      moodLogs: {},
       wordOfYear: 'Bloom',
       affirmationIndex: 0,
       reduceMotion: false,
@@ -1294,6 +1330,7 @@
       streak: { days: 0, best: 0, totalSessions: 0, lastDate: '' },
       routine: { morningManifestId: 'mf_default_1', morningTime: '07:00', nightManifestId: 'mf_default_1', nightTime: '22:00' },
       hz: { activeId: 'hz-432', volume: 0.22 },
+      ytUrl: '',
       voiceGender: 'female',
       activeBoardId: 'board_2027',
       boards: [{
@@ -1323,7 +1360,6 @@
       journal369: {}, scripting: [], gratitude: [], smallWins: []
     };
 
-    /* ================= 3. HZ ENGINE (WEB AUDIO) ================= */
     const HzEngine = (() => {
       let ctx = null, gain = null, osc1 = null, osc2 = null, playing = false;
       function ensureCtx() {
@@ -1340,10 +1376,8 @@
       function start(freq, vol) {
         stop();
         if (!freq || freq <= 0) return;
-        const c = ensureCtx();
-        const now = c.currentTime;
-        gain = c.createGain();
-        gain.gain.setValueAtTime(0.0001, now);
+        const c = ensureCtx(), now = c.currentTime;
+        gain = c.createGain(); gain.gain.setValueAtTime(0.0001, now);
         osc1 = c.createOscillator(); osc1.type = 'sine'; osc1.frequency.setValueAtTime(freq, now);
         osc2 = c.createOscillator(); osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq / 2, now);
         const sub = c.createGain(); sub.gain.setValueAtTime(0.07, now);
@@ -1353,24 +1387,46 @@
         playing = true;
       }
       function setVolume(vol) {
-        if (playing && ctx && gain) {
-          gain.gain.setTargetAtTime(Math.max(0.0001, vol * 0.2), ctx.currentTime, 0.1);
-        }
+        if (playing && ctx && gain) gain.gain.setTargetAtTime(Math.max(0.0001, vol * 0.2), ctx.currentTime, 0.1);
       }
-      return { start, stop, setVolume, isPlaying: () => playing };
+      return { start, stop, setVolume };
     })();
 
-    /* ================= 4. APP ================= */
     (async function initLumi() {
       let state = await LumiDB.loadAppState(DEFAULT_STATE);
       if (!state.hz) state.hz = { activeId: 'hz-432', volume: 0.22 };
+      if (!state.moodLogs || typeof state.moodLogs !== 'object') state.moodLogs = {};
       if (typeof state.ytUrl === 'undefined') state.ytUrl = '';
       if (!state.voiceGender) state.voiceGender = 'female';
+
       let saveTimer = null, photoTarget = null, goalTarget = null, filterFavOnly = false;
       let selectedTopics = new Set(['bản thân']);
+      let checkInLock = false;
+
+      const nowInit = new Date();
+      let calYear = nowInit.getFullYear();
+      let calMonth = nowInit.getMonth(); // 0-indexed
+      let moodTargetDate = null;
+      let moodPickedKey = null;
 
       const $ = (id) => document.getElementById(id);
       const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+      function getDateKey(y, m, d) {
+        return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+      function getTodayKey() {
+        const now = new Date();
+        return getDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+      function getYesterdayKey() {
+        const now = new Date();
+        now.setDate(now.getDate() - 1);
+        return getDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+      function getMoodMeta(key) {
+        return MOOD_META.find((m) => m.key === key) || null;
+      }
 
       function showToast(msg) {
         const el = $('toast'); el.textContent = msg; el.classList.add('show');
@@ -1378,7 +1434,6 @@
         window.__lumiToast = setTimeout(() => el.classList.remove('show'), 2200);
       }
 
-      /* Custom Popup replacing alert/confirm/prompt */
       function showDialog({ title, message, showInput = false, defaultValue = '', okText = 'Đồng ý', cancelText = 'Hủy', showCancel = true }) {
         return new Promise((resolve) => {
           $('uiDialogTitle').textContent = title || 'Thông báo';
@@ -1391,7 +1446,6 @@
           $('uiDialogCancel').style.display = showCancel ? 'inline-flex' : 'none';
           $('uiDialogModal').classList.add('open');
           if (showInput) setTimeout(() => inp.focus(), 50);
-
           const cleanup = () => {
             $('uiDialogModal').classList.remove('open');
             $('uiDialogOk').onclick = null;
@@ -1424,8 +1478,7 @@
       }
 
       function getActiveBoard() {
-        let b = state.boards.find((x) => x.id === state.activeBoardId);
-        if (!b) b = state.boards[0];
+        let b = state.boards.find((x) => x.id === state.activeBoardId) || state.boards[0];
         state.activeBoardId = b.id;
         return b;
       }
@@ -1436,7 +1489,6 @@
         return m;
       }
 
-      /* Navigation syncs both Sidebar & Mobile Bottom Bar */
       document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.screen;
@@ -1446,7 +1498,6 @@
         });
       });
 
-      /* Confetti */
       const confettiCanvas = $('confetti-canvas'), cCtx = confettiCanvas.getContext('2d');
       function launchConfetti() {
         if (state.reduceMotion) return;
@@ -1460,44 +1511,127 @@
         })();
       }
 
-     function updateCountdown() {
-  const now = new Date();
-  const target2027 = new Date(2027, 0, 1, 0, 0, 0);
-  const target2028 = new Date(2028, 0, 1, 0, 0, 0);
+      function updateClockAndCountdown() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        $('liveClockTime').textContent = `${hh}:${mm}:${ss}`;
+        $('liveClockDate').textContent = now.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
 
-  const fmtDateTime = now.toLocaleString('vi-VN', {
-    weekday: 'short',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit'
-  });
+        const target2027 = new Date(2027, 0, 1, 0, 0, 0);
+        const target2028 = new Date(2028, 0, 1, 0, 0, 0);
+        const diff = now < target2027 ? (target2027 - now) : (target2028 - now);
+        $('countdownLabel').textContent = now < target2027 ? 'Đếm ngược đến 01/01/2027' : 'Đếm ngược đến 01/01/2028';
+        const safe = Math.max(0, diff);
+        const d = Math.floor(safe / 86400000);
+        const h = Math.floor((safe % 86400000) / 3600000);
+        const m = Math.floor((safe % 3600000) / 60000);
+        const s = Math.floor((safe % 60000) / 1000);
+        $('countdownDisplay').innerHTML = `
+          <div class="time-box"><span>${d}</span><small>Ngày</small></div>
+          <div class="time-box"><span>${String(h).padStart(2, '0')}</span><small>Giờ</small></div>
+          <div class="time-box"><span>${String(m).padStart(2, '0')}</span><small>Phút</small></div>
+          <div class="time-box"><span>${String(s).padStart(2, '0')}</span><small>Giây</small></div>
+        `;
+      }
 
-  const renderBoxes = (diffMs) => {
-    const safe = Math.max(0, diffMs);
-    const d = Math.floor(safe / 86400000);
-    const h = Math.floor((safe % 86400000) / 3600000);
-    const m = Math.floor((safe % 3600000) / 60000);
-    const s = Math.floor((safe % 60000) / 1000);
-    return `
-      <div class="time-box"><span>${d}</span><small>Ngày</small></div>
-      <div class="time-box"><span>${String(h).padStart(2, '0')}</span><small>Giờ</small></div>
-      <div class="time-box"><span>${String(m).padStart(2, '0')}</span><small>Phút</small></div>
-      <div class="time-box"><span>${String(s).padStart(2, '0')}</span><small>Giây</small></div>
-    `;
-  };
+      /* Custom Mood Popup */
+      function openMoodPrompt(dateKey, isAutoMissingToday = false) {
+        moodTargetDate = dateKey;
+        const existing = state.moodLogs[dateKey];
+        moodPickedKey = existing?.mood || state.mood || null;
+        $('moodPromptDateBadge').textContent = dateKey;
+        $('moodPromptTitle').textContent = isAutoMissingToday
+          ? 'Hôm nay bạn chưa chọn cảm xúc'
+          : (existing ? 'Cập nhật tâm trạng ngày' : 'Lưu tâm trạng cho ngày');
+        $('moodPromptDesc').textContent = isAutoMissingToday
+          ? 'Popup tùy chỉnh của Lumi nhắc nhẹ nè: chọn màu cảm xúc cho hôm nay để lưu vào lịch nhé.'
+          : 'Chọn một màu sắc đại diện cho cảm xúc của bạn.';
+        $('moodPromptNote').value = existing?.note || '';
 
-  if (now < target2027) {
-    $('countdownLabel').textContent = `Đếm ngược đến 01/01/2027 · Hiện tại: ${fmtDateTime}`;
-    $('countdownDisplay').innerHTML = renderBoxes(target2027 - now);
-  } else {
-    $('countdownLabel').innerHTML =
-      `Bây giờ: <strong>${escapeHtml(fmtDateTime)}</strong> · Đếm ngược đến 01/01/2028`;
-    $('countdownDisplay').innerHTML = renderBoxes(target2028 - now);
-  }
-}
+        const grid = $('moodPromptGrid');
+        grid.innerHTML = '';
+        MOOD_META.forEach((m) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mood-pick-card' + (moodPickedKey === m.key ? ' active' : '');
+          btn.innerHTML = `<span class="mood-pick-swatch" style="background:${m.color}"></span><small>${m.label}</small>`;
+          btn.onclick = () => {
+            moodPickedKey = m.key;
+            grid.querySelectorAll('.mood-pick-card').forEach((x) => x.classList.remove('active'));
+            btn.classList.add('active');
+          };
+          grid.appendChild(btn);
+        });
+        $('moodPromptModal').classList.add('open');
+      }
+
+      function setMoodForDate(dateKey, moodKey, note = '') {
+        if (!moodKey) {
+          delete state.moodLogs[dateKey];
+        } else {
+          state.moodLogs[dateKey] = { mood: moodKey, note: note.trim(), updatedAt: Date.now() };
+        }
+        if (dateKey === getTodayKey()) {
+          state.mood = moodKey || '';
+        }
+        scheduleSave(true);
+        renderHome();
+        renderMoodCalendar();
+      }
+
+      function renderMoodCalendar() {
+        const legend = $('calLegend');
+        legend.innerHTML = MOOD_META.map((m) =>
+          `<span class="cal-legend-item"><span class="cal-dot" style="background:${m.color}"></span>${m.label}</span>`
+        ).join('');
+
+        $('calMonthLabel').textContent = `Tháng ${calMonth + 1} / ${calYear} · Chạm từng ngày để xem hoặc đổi màu`;
+        const grid = $('moodCalendarGrid');
+        grid.innerHTML = '';
+
+        const firstDay = new Date(calYear, calMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const todayKey = getTodayKey();
+
+        for (let i = 0; i < startOffset; i++) {
+          const empty = document.createElement('div');
+          empty.className = 'cal-day empty';
+          grid.appendChild(empty);
+        }
+
+        const counts = {};
+        MOOD_META.forEach((m) => { counts[m.key] = 0; });
+        let loggedCount = 0;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = getDateKey(calYear, calMonth, d);
+          const entry = state.moodLogs[key];
+          const meta = entry ? getMoodMeta(entry.mood) : null;
+          if (meta) { counts[meta.key]++; loggedCount++; }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-day' + (key === todayKey ? ' today' : '') + (key === moodTargetDate ? ' selected' : '');
+          if (meta) {
+            btn.style.background = meta.color;
+            btn.style.borderColor = 'rgba(0,0,0,0.08)';
+          }
+          btn.title = meta ? `${key}: ${meta.label}${entry.note ? ' – ' + entry.note : ''}` : `${key}: Chưa chọn`;
+          btn.innerHTML = `<span class="cal-day-num">${d}</span>${meta ? `<span class="cal-day-tag">${meta.short}</span>` : ''}`;
+          btn.onclick = () => openMoodPrompt(key, false);
+          grid.appendChild(btn);
+        }
+
+        const statsEl = $('moodCalendarStats');
+        statsEl.innerHTML =
+          `<div class="cal-stat"><span>Đã ghi</span><strong>${loggedCount}/${daysInMonth}</strong></div>` +
+          MOOD_META.map((m) =>
+            `<div class="cal-stat"><span style="display:inline-flex;align-items:center;gap:6px;"><span class="cal-dot" style="background:${m.color}"></span>${m.label}</span><strong>${counts[m.key]}</strong></div>`
+          ).join('');
+      }
 
       function renderHome() {
         const name = (state.userName || '').trim();
@@ -1515,15 +1649,20 @@
         $('totalSessions').textContent = state.streak.totalSessions || 0;
         const goal = days < 7 ? 7 : (days < 21 ? 21 : 30);
         $('streakGoalBadge').textContent = `Mục tiêu: ${goal} ngày`;
-        const circ = 289;
-        $('streakRingProg').style.strokeDashoffset = String(circ - Math.min(1, days / goal) * circ);
-const checkedToday = state.streak.lastDate === getTodayKey();
-     const checkBtn = $('btnCheckInToday');
-     checkBtn.disabled = checkedToday;
-     checkBtn.textContent = checkedToday ? '✓ Đã điểm danh hôm nay' : '✓ Điểm danh hôm nay';
-     checkBtn.style.opacity = checkedToday ? '0.6' : '1';
-        document.querySelectorAll('.mood-btn').forEach((b) => b.classList.toggle('selected', b.dataset.mood === state.mood));
-        $('moodNote').textContent = state.mood ? `Tâm trạng hôm nay: ${state.mood}` : 'Chạm để chọn cảm xúc ♡';
+        $('streakRingProg').style.strokeDashoffset = String(289 - Math.min(1, days / goal) * 289);
+
+        const checkedToday = state.streak.lastDate === getTodayKey();
+        const checkBtn = $('btnCheckInToday');
+        checkBtn.disabled = checkedToday;
+        checkBtn.textContent = checkedToday ? '✓ Đã điểm danh hôm nay' : '✓ Điểm danh hôm nay';
+        checkBtn.style.opacity = checkedToday ? '0.6' : '1';
+
+        const todayLog = state.moodLogs[getTodayKey()];
+        const currentMood = todayLog?.mood || state.mood || '';
+        document.querySelectorAll('.mood-btn').forEach((b) => b.classList.toggle('selected', b.dataset.mood === currentMood));
+        $('moodNote').textContent = currentMood
+          ? `Tâm trạng hôm nay: ${currentMood}${todayLog?.note ? ' · ' + todayLog.note : ''}`
+          : 'Chạm để chọn cảm xúc ♡';
 
         const mMf = state.manifests.find((x) => x.id === state.routine.morningManifestId);
         const nMf = state.manifests.find((x) => x.id === state.routine.nightManifestId);
@@ -1536,6 +1675,8 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         const pct = total ? Math.round((done / total) * 100) : 0;
         $('overallProgressBar').style.width = `${pct}%`;
         $('overallProgressText').textContent = `${pct}% (${done}/${total})`;
+
+        renderMoodCalendar();
       }
 
       function renderBoards() {
@@ -1631,25 +1772,16 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         });
       }
 
-      /* VOICE SELECTION – PRIORITIZE NATURAL VIETNAMESE FEMALE/MALE */
       let availableVoices = [];
       function populateVoices() {
         if (!('speechSynthesis' in window)) return;
         availableVoices = speechSynthesis.getVoices() || [];
         const sel = $('voiceSelect');
         const vi = availableVoices.filter((v) => v.lang.toLowerCase().includes('vi'));
-        const others = availableVoices.filter((v) => !v.lang.toLowerCase().includes('vi')).slice(0, 15);
-        const list = [...vi, ...others];
-        sel.innerHTML = '';
-        if (!list.length) {
-          sel.innerHTML = '<option value="">Giọng mặc định của thiết bị</option>';
-          return;
-        }
+        const list = [...vi, ...availableVoices.filter((v) => !v.lang.toLowerCase().includes('vi')).slice(0, 15)];
+        sel.innerHTML = list.length ? '' : '<option value="">Giọng mặc định của thiết bị</option>';
         list.forEach((v) => {
-          const opt = document.createElement('option');
-          opt.value = v.voiceURI;
-          opt.textContent = `${v.name} (${v.lang})`;
-          sel.appendChild(opt);
+          const opt = document.createElement('option'); opt.value = v.voiceURI; opt.textContent = `${v.name} (${v.lang})`; sel.appendChild(opt);
         });
         autoPickVoiceByGender(state.voiceGender);
       }
@@ -1657,30 +1789,21 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         const vi = availableVoices.filter((v) => v.lang.toLowerCase().includes('vi'));
         const pool = vi.length ? vi : availableVoices;
         if (!pool.length) return;
-        const femaleKeys = ['linh', 'hoaimy', 'female', 'nữ', 'nu', 'google tiếng việt', 'mai', 'yen'];
-        const maleKeys = ['an', 'namminh', 'male', 'nam', 'minh', 'david', 'mark'];
-        const keys = gender === 'male' ? maleKeys : femaleKeys;
+        const keys = gender === 'male' ? ['an', 'namminh', 'male', 'nam', 'minh', 'david', 'mark'] : ['linh', 'hoaimy', 'female', 'nữ', 'nu', 'google tiếng việt', 'mai', 'yen'];
         const match = pool.find((v) => keys.some((k) => v.name.toLowerCase().includes(k)));
         if (match) $('voiceSelect').value = match.voiceURI;
       }
-      if ('speechSynthesis' in window) {
-        populateVoices();
-        speechSynthesis.onvoiceschanged = populateVoices;
-      }
+      if ('speechSynthesis' in window) { populateVoices(); speechSynthesis.onvoiceschanged = populateVoices; }
 
       function renderHzGrid() {
         const box = $('hzGrid'); box.innerHTML = '';
         HZ_TRACKS.forEach((t) => {
-          const b = document.createElement('button');
-          b.type = 'button';
+          const b = document.createElement('button'); b.type = 'button';
           b.className = 'hz-card' + (state.hz.activeId === t.id ? ' active' : '');
           b.innerHTML = `<strong>${t.name}</strong><small>${t.desc}</small><span class="hz-pill">${t.freq ? 'Sóng âm dịu' : 'Tắt nền'}</span>`;
           b.onclick = () => {
             state.hz.activeId = t.id; scheduleSave(); renderHzGrid();
-            if (isPlaying && !isPaused) {
-              if (t.freq > 0) HzEngine.start(t.freq, state.hz.volume);
-              else HzEngine.stop();
-            }
+            if (isPlaying && !isPaused) { if (t.freq > 0) HzEngine.start(t.freq, state.hz.volume); else HzEngine.stop(); }
           };
           box.appendChild(b);
         });
@@ -1688,7 +1811,6 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         $('hzVolVal').textContent = Math.round(state.hz.volume * 100) + '%';
       }
 
-      /* PLAYER LOGIC */
       let isPlaying = false, isPaused = false, curLines = [], curIdx = 0, remSec = 600, durSec = 600, pTimer = null, pTimeout = null;
       function fmt(s) { s = Math.max(0, Math.floor(s)); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
       function syncPlayerUI() {
@@ -1710,10 +1832,7 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         if (!('speechSynthesis' in window)) { pTimeout = setTimeout(nextLine, 3500); return; }
         try { speechSynthesis.cancel(); } catch {}
         const u = new SpeechSynthesisUtterance(curLines[curIdx]);
-        u.lang = 'vi-VN';
-        u.rate = Number($('rateSlider').value) || 0.85;
-        u.volume = Number($('voiceVolSlider').value) || 0.95;
-        // Soft natural pitch modulation based on selected gender
+        u.lang = 'vi-VN'; u.rate = Number($('rateSlider').value) || 0.85; u.volume = Number($('voiceVolSlider').value) || 0.95;
         u.pitch = state.voiceGender === 'male' ? 0.88 : 1.06;
         const chosen = availableVoices.find((v) => v.voiceURI === $('voiceSelect').value);
         if (chosen) u.voice = chosen;
@@ -1730,26 +1849,19 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         else stopPlayer();
       }
       function startPlayer(mf, startIdx = 0) {
-        if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
         if (!mf || !mf.lines?.length) return showToast('Bản manifest chưa có câu nào');
         stopPlayer();
-        curLines = mf.lines.map((l) => l.trim()).filter(Boolean);
-        curIdx = startIdx;
-        durSec = Math.max(60, (Number($('customDurationInput').value) || 10) * 60);
-        remSec = durSec; isPlaying = true; isPaused = false;
-        let countedThisSession = false;
+        curLines = mf.lines.map((l) => l.trim()).filter(Boolean); curIdx = startIdx;
+        durSec = Math.max(60, (Number($('customDurationInput').value) || 10) * 60); remSec = durSec;
+        isPlaying = true; isPaused = false; let counted = false;
         const hzTrack = HZ_TRACKS.find((x) => x.id === state.hz.activeId);
         if (hzTrack && hzTrack.freq > 0) HzEngine.start(hzTrack.freq, state.hz.volume);
         pTimer = setInterval(() => {
           if (!isPlaying || isPaused) return;
-          if (!countedThisSession && (durSec - remSec) >= 60) {
-            countedThisSession = true;
-            recordPracticeSession(false);
-          }
+          if (!counted && (durSec - remSec) >= 60) { counted = true; recordPracticeSession(false); }
           if (--remSec <= 0) stopPlayer(); else syncPlayerUI();
         }, 1000);
-        speakLine();
-        showToast(`Đang phát "${mf.title}"`);
+        speakLine(); showToast(`Đang phát "${mf.title}"`);
       }
       function pausePlayer() {
         if (!isPlaying) return;
@@ -1760,68 +1872,30 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         isPlaying = false; isPaused = false; clearInterval(pTimer); clearTimeout(pTimeout);
         try { speechSynthesis.cancel(); } catch {} HzEngine.stop(); syncPlayerUI();
       }
-      function getTodayKey() {
-        const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+
+      function recordPracticeSession(isCheckInBtn = false) {
+        if (isCheckInBtn && checkInLock) return false;
+        checkInLock = true; setTimeout(() => { checkInLock = false; }, 600);
+        const today = getTodayKey(), yesterday = getYesterdayKey();
+        if (isCheckInBtn) {
+          if (state.streak.lastDate === today) { showToast('Hôm nay bạn đã điểm danh rồi ♡'); return false; }
+          state.streak.days = (state.streak.lastDate === yesterday) ? (Number(state.streak.days) || 0) + 1 : 1;
+          state.streak.lastDate = today;
+          state.streak.totalSessions = (Number(state.streak.totalSessions) || 0) + 1;
+          state.streak.best = Math.max(Number(state.streak.best) || 0, state.streak.days);
+        } else {
+          state.streak.totalSessions = (Number(state.streak.totalSessions) || 0) + 1;
+        }
+        scheduleSave(true); renderHome(); return true;
       }
-
-      function getYesterdayKey() {
-        const now = new Date();
-        now.setDate(now.getDate() - 1);
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-
-      let checkInLock = false;
-
-function recordPracticeSession(isCheckInBtn = false) {
-  if (isCheckInBtn && checkInLock) return false;
-  checkInLock = true;
-  setTimeout(() => { checkInLock = false; }, 600);
-
-  const today = getTodayKey();
-  const yesterday = getYesterdayKey();
-
-  if (isCheckInBtn) {
-    if (state.streak.lastDate === today) {
-      showToast('Hôm nay bạn đã điểm danh rồi ♡');
-      return false;
-    }
-    state.streak.days = (state.streak.lastDate === yesterday)
-      ? (Number(state.streak.days) || 0) + 1
-      : 1;
-    state.streak.lastDate = today;
-    state.streak.totalSessions = (Number(state.streak.totalSessions) || 0) + 1;
-    state.streak.best = Math.max(Number(state.streak.best) || 0, state.streak.days);
-  } else {
-    // Chỉ tăng tổng buổi nếu chưa cộng trong phiên phát hiện tại
-    state.streak.totalSessions = (Number(state.streak.totalSessions) || 0) + 1;
-  }
-
-  scheduleSave(true);
-  renderHome();
-  return true;
-}
 
       function renderManifestScreen() {
         $('linkBoardSelect').innerHTML = state.boards.map((b) => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');
-        const q = ($('manifestSearch').value || '').toLowerCase();
-        const tf = $('manifestTopicFilter').value;
-        const filtered = state.manifests.filter((m) => {
-          if (filterFavOnly && !m.favorite) return false;
-          if (tf !== 'all' && !(m.topics || []).includes(tf)) return false;
-          if (q && !(m.title + ' ' + (m.lines || []).join(' ')).toLowerCase().includes(q)) return false;
-          return true;
-        });
+        const q = ($('manifestSearch').value || '').toLowerCase(), tf = $('manifestTopicFilter').value;
+        const filtered = state.manifests.filter((m) => (!filterFavOnly || m.favorite) && (tf === 'all' || (m.topics || []).includes(tf)) && (!q || (m.title + ' ' + (m.lines || []).join(' ')).toLowerCase().includes(q)));
         const list = $('manifestList'); list.innerHTML = '';
         filtered.forEach((m) => {
-          const el = document.createElement('div');
-          el.className = 'manifest-item' + (m.id === state.activeManifestId ? ' active' : '');
+          const el = document.createElement('div'); el.className = 'manifest-item' + (m.id === state.activeManifestId ? ' active' : '');
           el.innerHTML = `<div class="row-between"><strong>${escapeHtml(m.title)}</strong><button class="icon-btn fav" type="button">${m.favorite ? '❤️' : '🤍'}</button></div><small class="muted-sm">${escapeHtml((m.topics||[]).join(', '))} · ${m.lines.length} câu</small><div class="btn-row mt-8"><button class="btn btn-primary btn-sm open" type="button">▶ Mở phát</button><button class="btn btn-danger btn-sm del" type="button">Xóa</button></div>`;
           el.querySelector('.fav').onclick = () => { m.favorite = !m.favorite; scheduleSave(); renderManifestScreen(); };
           el.querySelector('.open').onclick = () => { state.activeManifestId = m.id; scheduleSave(); renderManifestScreen(); $('manifestPlayerCard').scrollIntoView({ behavior: 'smooth' }); };
@@ -1832,9 +1906,7 @@ function recordPracticeSession(isCheckInBtn = false) {
           };
           list.appendChild(el);
         });
-
-        const active = getActiveManifest();
-        $('playerActiveTitle').textContent = active ? active.title : 'Chưa chọn';
+        const active = getActiveManifest(); $('playerActiveTitle').textContent = active ? active.title : 'Chưa chọn';
         const editor = $('manifestLinesEditor'); editor.innerHTML = '';
         if (active) {
           active.lines.forEach((line, idx) => {
@@ -1854,8 +1926,7 @@ function recordPracticeSession(isCheckInBtn = false) {
       }
 
       function renderJournal() {
-        const today = new Date().toISOString().slice(0, 10);
-        $('j369Date').textContent = today;
+        const today = getTodayKey(); $('j369Date').textContent = today;
         if (!state.journal369[today]) state.journal369[today] = { text: 'Tôi xứng đáng với một cuộc sống bình an và rực rỡ.', m:[false,false,false], a:[false,false,false,false,false,false], e:[false,false,false,false,false,false,false,false,false] };
         const j = state.journal369[today];
         $('j369Affirmation').value = j.text;
@@ -1882,7 +1953,6 @@ function recordPracticeSession(isCheckInBtn = false) {
         $('futureLetter').value = state.futureLetter || '';
       }
 
-      /* Modals helpers */
       function openPhotoModal(type, id, url, caption) {
         photoTarget = { type, id };
         $('photoUrlInput').value = url && !url.startsWith('data:') ? url : '';
@@ -1896,7 +1966,6 @@ function recordPracticeSession(isCheckInBtn = false) {
         $('goalModal').classList.add('open');
       }
 
-      /* EVENTS */
       $('btnOpenHelp').onclick = $('btnOpenManifestHelp').onclick = $('btnOpenHelpFromMore').onclick = () => $('helpModal').classList.add('open');
       $('btnCloseHelp').onclick = () => $('helpModal').classList.remove('open');
 
@@ -1914,22 +1983,39 @@ function recordPracticeSession(isCheckInBtn = false) {
       $('btnSaveName').onclick = () => { state.userName = $('userNameInput').value.trim(); scheduleSave(true); renderHome(); $('nameModal').classList.remove('open'); };
 
       $('btnNewAffirmation').onclick = () => { state.affirmationIndex++; scheduleSave(); renderHome(); };
-     $('btnCheckInToday').onclick = () => {
-     if (recordPracticeSession(true)) {
-       launchConfetti();
-       showToast('Đã điểm danh hôm nay ♡');
-     }
-   };
+      $('btnCheckInToday').onclick = () => { if (recordPracticeSession(true)) { launchConfetti(); showToast('Đã điểm danh hôm nay ♡'); } };
       $('btnResetStreak').onclick = async () => {
         if (await showDialog({ title: 'Reset Streak', message: 'Đặt lại chuỗi ngày, kỷ lục và tổng buổi về 0?', okText: 'Reset' })) {
-          state.streak = { days: 0, best: 0, totalSessions: 0, lastDate: '' };
-          scheduleSave(true);
-          renderHome();
-          showToast('Đã reset streak về 0');
+          state.streak = { days: 0, best: 0, totalSessions: 0, lastDate: '' }; scheduleSave(true); renderHome(); showToast('Đã reset streak về 0');
         }
       };
       $('btnDrawFortune').onclick = () => { $('fortuneText').textContent = FORTUNES[Math.floor(Math.random()*FORTUNES.length)]; };
-      document.querySelectorAll('.mood-btn').forEach((b) => b.onclick = () => { state.mood = b.dataset.mood; scheduleSave(); renderHome(); });
+      document.querySelectorAll('.mood-btn').forEach((b) => b.onclick = () => {
+        const moodKey = b.dataset.mood;
+        const today = getTodayKey();
+        const prevNote = state.moodLogs[today]?.note || '';
+        setMoodForDate(today, moodKey, prevNote);
+        showToast(`Đã lưu tâm trạng "${moodKey}" vào lịch`);
+      });
+
+      $('btnCalPrev').onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderMoodCalendar(); };
+      $('btnCalNext').onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderMoodCalendar(); };
+      $('btnCalToday').onclick = () => { const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); renderMoodCalendar(); };
+      $('btnSkipMoodPrompt').onclick = () => $('moodPromptModal').classList.remove('open');
+      $('btnClearDayMood').onclick = () => {
+        if (!moodTargetDate) return;
+        setMoodForDate(moodTargetDate, '', '');
+        $('moodPromptModal').classList.remove('open');
+        showToast('Đã xóa màu cảm xúc của ngày');
+      };
+      $('btnSaveMoodPrompt').onclick = () => {
+        if (!moodTargetDate) return;
+        if (!moodPickedKey) return showToast('Hãy chọn một màu cảm xúc trước nhé');
+        setMoodForDate(moodTargetDate, moodPickedKey, $('moodPromptNote').value);
+        $('moodPromptModal').classList.remove('open');
+        showToast('Đã lưu vào Lịch Tâm Trạng ♡');
+      };
+
       $('wordInput').oninput = (e) => { state.wordOfYear = e.target.value; $('wordDisplay').textContent = e.target.value || '2027'; scheduleSave(); };
       document.querySelectorAll('.word-chips .chip').forEach((c) => c.onclick = () => { state.wordOfYear = c.dataset.word; $('wordInput').value = c.dataset.word; $('wordDisplay').textContent = c.dataset.word; scheduleSave(); });
 
@@ -1962,8 +2048,7 @@ function recordPracticeSession(isCheckInBtn = false) {
           else { const c = board.categories.find((x) => x.id === photoTarget.id); if (c) { if (src) c.photo = src; c.caption = cap; } }
           scheduleSave(true); $('photoModal').classList.remove('open'); renderBoards();
         };
-        if (file) { const r = new FileReader(); r.onload = (e) => apply(e.target.result); r.readAsDataURL(file); }
-        else apply(url || null);
+        if (file) { const r = new FileReader(); r.onload = (e) => apply(e.target.result); r.readAsDataURL(file); } else apply(url || null);
       };
 
       $('btnCancelGoal').onclick = () => $('goalModal').classList.remove('open');
@@ -1980,111 +2065,45 @@ function recordPracticeSession(isCheckInBtn = false) {
         autoPickVoiceByGender(state.voiceGender);
       });
       $('hzVolSlider').oninput = (e) => { state.hz.volume = Number(e.target.value); $('hzVolVal').textContent = Math.round(state.hz.volume * 100) + '%'; HzEngine.setVolume(state.hz.volume); scheduleSave(); };
-     function extractYouTubeId(url) {
+
+      function extractYouTubeId(url) {
         if (!url) return '';
-        const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-        const m = url.match(reg);
+        const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
         return m ? m[1] : '';
       }
-let ytPlayer = null;
-      let ytReady = false;
-      let ytPlaying = false;
-      let pendingYtId = '';
-
-      const ytApiScript = document.createElement('script');
-      ytApiScript.src = 'https://www.youtube.com/iframe_api';
-      document.head.appendChild(ytApiScript);
-
-      window.onYouTubeIframeAPIReady = function () {
-        ytReady = true;
-        if (pendingYtId) mountYtPlayer(pendingYtId);
-      };
-
+      let ytPlayer = null, ytReady = false, ytPlaying = false, pendingYtId = '';
+      const ytApiScript = document.createElement('script'); ytApiScript.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(ytApiScript);
+      window.onYouTubeIframeAPIReady = () => { ytReady = true; if (pendingYtId) mountYtPlayer(pendingYtId); };
       function mountYtPlayer(vidId) {
         pendingYtId = vidId;
         if (!ytReady || !window.YT || !window.YT.Player) return;
-
-        if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
-          ytPlayer.loadVideoById({ videoId: vidId });
-          return;
-        }
-
+        if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') { ytPlayer.loadVideoById({ videoId: vidId }); return; }
         ytPlayer = new window.YT.Player('ytApiMount', {
-          height: '1',
-          width: '1',
-          videoId: vidId,
+          height: '1', width: '1', videoId: vidId,
           playerVars: { autoplay: 0, loop: 1, playlist: vidId, playsinline: 1 },
-          events: {
-            onStateChange: (e) => {
-              ytPlaying = (e.data === window.YT.PlayerState.PLAYING);
-              $('btnYtPlayToggle').textContent = ytPlaying ? '⏸ Tạm dừng' : '▶ Phát';
-              $('ytStatusText').textContent = ytPlaying
-                ? 'Đang phát nhạc YouTube nền'
-                : 'Đã gắn link · Bấm nút Phát bên cạnh';
-            }
-          }
+          events: { onStateChange: (e) => { ytPlaying = (e.data === window.YT.PlayerState.PLAYING); $('btnYtPlayToggle').textContent = ytPlaying ? '⏸ Tạm dừng' : '▶ Phát'; $('ytStatusText').textContent = ytPlaying ? 'Đang phát nhạc YouTube nền' : 'Đã gắn link · Bấm nút Phát bên cạnh'; } }
         });
       }
-
       function renderYtPlayer() {
         const vidId = extractYouTubeId(state.ytUrl);
         $('ytUrlInput').value = state.ytUrl || '';
         if (vidId) {
-          $('btnYtPlayToggle').style.display = 'inline-flex';
-          $('btnToggleYtInput').textContent = 'Đổi link';
-          $('btnClearYt').style.display = 'inline-flex';
-          $('ytInputRow').style.display = 'none';
-          $('ytStatusText').textContent = 'Đã gắn link · Bấm nút Phát bên cạnh';
-          mountYtPlayer(vidId);
+          $('btnYtPlayToggle').style.display = 'inline-flex'; $('btnToggleYtInput').textContent = 'Đổi link'; $('btnClearYt').style.display = 'inline-flex'; $('ytInputRow').style.display = 'none';
+          $('ytStatusText').textContent = 'Đã gắn link · Bấm nút Phát bên cạnh'; mountYtPlayer(vidId);
         } else {
-          $('btnYtPlayToggle').style.display = 'none';
-          $('btnClearYt').style.display = 'none';
-          $('btnToggleYtInput').textContent = '＋ Gắn link';
+          $('btnYtPlayToggle').style.display = 'none'; $('btnClearYt').style.display = 'none'; $('btnToggleYtInput').textContent = '＋ Gắn link';
           $('ytStatusText').textContent = 'Chưa gắn link (đang dùng sóng Hz mặc định)';
-          if (ytPlayer && typeof ytPlayer.stopVideo === 'function') ytPlayer.stopVideo();
-          ytPlaying = false;
+          if (ytPlayer && typeof ytPlayer.stopVideo === 'function') ytPlayer.stopVideo(); ytPlaying = false;
         }
       }
-
-      $('btnYtPlayToggle').onclick = () => {
-        if (!ytPlayer) return;
-        if (ytPlaying) {
-          ytPlayer.pauseVideo();
-        } else {
-          state.hz.activeId = 'none';
-          HzEngine.stop();
-          renderHzGrid();
-          ytPlayer.playVideo();
-        }
-      };
-      $('btnToggleYtInput').onclick = () => {
-        const row = $('ytInputRow');
-        const opening = row.style.display === 'none';
-        row.style.display = opening ? 'flex' : 'none';
-        if (opening) setTimeout(() => $('ytUrlInput').focus(), 50);
-      };
-
+      $('btnYtPlayToggle').onclick = () => { if (!ytPlayer) return; if (ytPlaying) ytPlayer.pauseVideo(); else { state.hz.activeId = 'none'; HzEngine.stop(); renderHzGrid(); ytPlayer.playVideo(); } };
+      $('btnToggleYtInput').onclick = () => { const row = $('ytInputRow'); const opening = row.style.display === 'none'; row.style.display = opening ? 'flex' : 'none'; if (opening) setTimeout(() => $('ytUrlInput').focus(), 50); };
       $('btnApplyYt').onclick = () => {
-        const raw = $('ytUrlInput').value.trim();
-        const vidId = extractYouTubeId(raw);
-        if (!vidId) return showToast('Link YouTube chưa đúng định dạng!');
-        state.ytUrl = raw;
-        state.hz.activeId = 'none';
-        HzEngine.stop();
-        scheduleSave(true);
-        renderHzGrid();
-        renderYtPlayer();
-        showToast('Đã gắn nhạc YouTube!');
+        const raw = $('ytUrlInput').value.trim(); if (!extractYouTubeId(raw)) return showToast('Link YouTube chưa đúng định dạng!');
+        state.ytUrl = raw; state.hz.activeId = 'none'; HzEngine.stop(); scheduleSave(true); renderHzGrid(); renderYtPlayer(); showToast('Đã gắn nhạc YouTube!');
       };
+      $('btnClearYt').onclick = () => { state.ytUrl = ''; state.hz.activeId = 'hz-432'; scheduleSave(true); renderHzGrid(); renderYtPlayer(); showToast('Đã gỡ nhạc YouTube, quay lại 432 Hz'); };
 
-      $('btnClearYt').onclick = () => {
-        state.ytUrl = '';
-        state.hz.activeId = 'hz-432';
-        scheduleSave(true);
-        renderHzGrid();
-        renderYtPlayer();
-        showToast('Đã gỡ nhạc YouTube, quay lại 432 Hz');
-      };
       $('rateSlider').oninput = (e) => $('rateVal').textContent = e.target.value + 'x';
       $('voiceVolSlider').oninput = (e) => $('voiceVolVal').textContent = Math.round(e.target.value * 100) + '%';
       $('pauseSlider').oninput = (e) => $('pauseVal').textContent = e.target.value + 's';
@@ -2096,8 +2115,7 @@ let ytPlayer = null;
       $('btnPlayerStop').onclick = $('btnMiniStop').onclick = stopPlayer;
 
       document.querySelectorAll('#topicChips .chip').forEach((ch) => ch.onclick = () => {
-        ch.classList.toggle('active'); const t = ch.dataset.topic;
-        if (selectedTopics.has(t)) selectedTopics.delete(t); else selectedTopics.add(t);
+        ch.classList.toggle('active'); const t = ch.dataset.topic; if (selectedTopics.has(t)) selectedTopics.delete(t); else selectedTopics.add(t);
       });
       $('btnCopyPrompt').onclick = async () => {
         const prompt = `Hãy viết một đoạn manifest bằng ${$('promptLang').value} về chủ đề ${[...selectedTopics].join(', ')}. Mong muốn: ${$('promptDesire').value || 'bình an và phát triển'}. Cảm xúc: ${$('promptEmotion').value}. Giọng văn nhẹ nhàng, tự nhiên, ngôi thứ nhất, kèm 5 câu affirmation ngắn.`;
@@ -2134,9 +2152,9 @@ let ytPlayer = null;
         document.querySelectorAll('.j-panel').forEach((p) => p.classList.remove('active'));
         btn.classList.add('active'); $(btn.dataset.jtab).classList.add('active');
       });
-      $('btnSaveScript').onclick = () => { const body = $('scriptBodyInput').value.trim(); if (!body) return; state.scripting.unshift({ title: $('scriptTitleInput').value.trim() || 'Bài mới', body, date: new Date().toISOString().slice(0,10) }); $('scriptTitleInput').value = $('scriptBodyInput').value = ''; scheduleSave(true); renderJournal(); };
-      $('btnSaveGratitude').onclick = () => { const txt = $('gratitudeInput').value.trim(); if (!txt) return; state.gratitude.unshift({ text: txt, date: new Date().toISOString().slice(0,10) }); $('gratitudeInput').value = ''; scheduleSave(true); renderJournal(); };
-      $('btnSaveSmallWin').onclick = () => { const txt = $('smallWinInput').value.trim(); if (!txt) return; state.smallWins.unshift({ text: txt, date: new Date().toISOString().slice(0,10) }); $('smallWinInput').value = ''; scheduleSave(true); renderJournal(); };
+      $('btnSaveScript').onclick = () => { const body = $('scriptBodyInput').value.trim(); if (!body) return; state.scripting.unshift({ title: $('scriptTitleInput').value.trim() || 'Bài mới', body, date: getTodayKey() }); $('scriptTitleInput').value = $('scriptBodyInput').value = ''; scheduleSave(true); renderJournal(); };
+      $('btnSaveGratitude').onclick = () => { const txt = $('gratitudeInput').value.trim(); if (!txt) return; state.gratitude.unshift({ text: txt, date: getTodayKey() }); $('gratitudeInput').value = ''; scheduleSave(true); renderJournal(); };
+      $('btnSaveSmallWin').onclick = () => { const txt = $('smallWinInput').value.trim(); if (!txt) return; state.smallWins.unshift({ text: txt, date: getTodayKey() }); $('smallWinInput').value = ''; scheduleSave(true); renderJournal(); };
       $('monthlyFocusInput').oninput = (e) => { state.monthlyFocus[state.activeMonth] = e.target.value; scheduleSave(); };
       $('futureLetter').oninput = (e) => { state.futureLetter = e.target.value; scheduleSave(); };
       $('btnSaveLetter').onclick = () => { scheduleSave(true); $('letterSavedStatus').textContent = 'Đã lưu lúc ' + new Date().toLocaleTimeString('vi-VN'); };
@@ -2146,7 +2164,7 @@ let ytPlayer = null;
       $('scriptFontSelect').onchange = (e) => { state.scriptFont = e.target.value; scheduleSave(); applyAppearance(); };
       $('btnExportJson').onclick = () => {
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
-        a.download = `lumi-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); showToast('Đã xuất file JSON');
+        a.download = `lumi-backup-${getTodayKey()}.json`; a.click(); showToast('Đã xuất file JSON');
       };
       $('importJsonInput').onchange = (e) => {
         const f = e.target.files[0]; if (!f) return;
@@ -2155,15 +2173,23 @@ let ytPlayer = null;
             const p = JSON.parse(ev.target.result);
             if (!p || !Array.isArray(p.boards)) return showToast('File không hợp lệ');
             if (await showDialog({ title: 'Khôi phục dữ liệu', message: 'Ghi đè toàn bộ dữ liệu hiện tại bằng file sao lưu này?', okText: 'Khôi phục' })) {
-              state = p; scheduleSave(true); renderAll(); showToast('Đã khôi phục thành công');
+              state = p; if (!state.moodLogs) state.moodLogs = {}; scheduleSave(true); renderAll(); showToast('Đã khôi phục thành công');
             }
           } catch { showToast('Không đọc được file'); }
         }; r.readAsText(f);
       };
 
-     function renderAll() { applyAppearance(); renderHome(); renderBoards(); renderManifestScreen(); renderJournal(); renderYtPlayer(); }
-       updateCountdown(); setInterval(updateCountdown, 1000); renderAll();
-      if (!state.userName) setTimeout(() => $('nameModal').classList.add('open'), 400);
+      function renderAll() { applyAppearance(); renderHome(); renderBoards(); renderManifestScreen(); renderJournal(); renderYtPlayer(); }
+      updateClockAndCountdown();
+      setInterval(updateClockAndCountdown, 1000);
+      renderAll();
+
+      const todayKey = getTodayKey();
+      if (!state.userName) {
+        setTimeout(() => $('nameModal').classList.add('open'), 400);
+      } else if (!state.moodLogs[todayKey]?.mood) {
+        setTimeout(() => openMoodPrompt(todayKey, true), 650);
+      }
     })();
   </script>
 </body>
