@@ -1466,7 +1466,11 @@
         $('streakGoalBadge').textContent = `Mục tiêu: ${goal} ngày`;
         const circ = 289;
         $('streakRingProg').style.strokeDashoffset = String(circ - Math.min(1, days / goal) * circ);
-
+const checkedToday = state.streak.lastDate === getTodayKey();
+     const checkBtn = $('btnCheckInToday');
+     checkBtn.disabled = checkedToday;
+     checkBtn.textContent = checkedToday ? '✓ Đã điểm danh hôm nay' : '✓ Điểm danh hôm nay';
+     checkBtn.style.opacity = checkedToday ? '0.6' : '1';
         document.querySelectorAll('.mood-btn').forEach((b) => b.classList.toggle('selected', b.dataset.mood === state.mood));
         $('moodNote').textContent = state.mood ? `Tâm trạng hôm nay: ${state.mood}` : 'Chạm để chọn cảm xúc ♡';
 
@@ -1700,11 +1704,46 @@
         isPlaying = false; isPaused = false; clearInterval(pTimer); clearTimeout(pTimeout);
         try { speechSynthesis.cancel(); } catch {} HzEngine.stop(); syncPlayerUI();
       }
-      function recordPracticeSession() {
-        const today = new Date().toISOString().slice(0, 10);
-        state.streak.totalSessions = (state.streak.totalSessions || 0) + 1;
-        if (state.streak.lastDate !== today) { state.streak.days = (state.streak.days || 0) + 1; state.streak.lastDate = today; }
-        scheduleSave(); renderHome();
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getYesterdayKey() {
+        const now = new Date();
+        now.setDate(now.getDate() - 1);
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function recordPracticeSession(isCheckInBtn = false) {
+        const today = getTodayKey();
+        const yesterday = getYesterdayKey();
+
+        // Nếu bấm nút điểm danh mà hôm nay đã điểm danh rồi thì chặn luôn
+        if (isCheckInBtn && state.streak.lastDate === today) {
+          showToast('Hôm nay bạn đã điểm danh rồi ♡');
+          return false;
+        }
+
+        // Chỉ tăng streak và tổng buổi 1 lần/ngày khi bấm điểm danh
+        if (state.streak.lastDate !== today) {
+          state.streak.days = (state.streak.lastDate === yesterday) ? (state.streak.days || 0) + 1 : 1;
+          state.streak.lastDate = today;
+          state.streak.totalSessions = (state.streak.totalSessions || 0) + 1;
+        } else if (!isCheckInBtn) {
+          // Nếu nghe Manifest thêm buổi trong ngày thì chỉ tăng tổng buổi, không tăng streak
+          state.streak.totalSessions = (state.streak.totalSessions || 0) + 1;
+        }
+
+        scheduleSave();
+        renderHome();
+        return true;
       }
 
       function renderManifestScreen() {
@@ -1813,7 +1852,12 @@
       $('btnSaveName').onclick = () => { state.userName = $('userNameInput').value.trim(); scheduleSave(true); renderHome(); $('nameModal').classList.remove('open'); };
 
       $('btnNewAffirmation').onclick = () => { state.affirmationIndex++; scheduleSave(); renderHome(); };
-      $('btnCheckInToday').onclick = () => { recordPracticeSession(); launchConfetti(); showToast('Đã điểm danh hôm nay'); };
+     $('btnCheckInToday').onclick = () => {
+     if (recordPracticeSession(true)) {
+       launchConfetti();
+       showToast('Đã điểm danh hôm nay ♡');
+     }
+   };
       $('btnDrawFortune').onclick = () => { $('fortuneText').textContent = FORTUNES[Math.floor(Math.random()*FORTUNES.length)]; };
       document.querySelectorAll('.mood-btn').forEach((b) => b.onclick = () => { state.mood = b.dataset.mood; scheduleSave(); renderHome(); });
       $('wordInput').oninput = (e) => { state.wordOfYear = e.target.value; $('wordDisplay').textContent = e.target.value || '2027'; scheduleSave(); };
