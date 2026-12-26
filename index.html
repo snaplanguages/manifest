@@ -860,11 +860,11 @@
     <button class="btn btn-primary btn-sm" id="btnApplyYt" type="button">Lưu</button>
   </div>
 
-  <!-- Khung API mount (giữ kích thước tối thiểu để YouTube cho phép autoplay sau click nút ngoài) -->
   <div id="ytPlayerWrap" style="width:1px; height:1px; overflow:hidden; opacity:0.01; pointer-events:none;">
     <div id="ytApiMount"></div>
   </div>
 </div>
+              
 
             <div class="mt-12">
               <div class="progress-track"><div class="progress-fill" id="playerProgressBar"></div></div>
@@ -1736,13 +1736,17 @@ const checkedToday = state.streak.lastDate === getTodayKey();
         curIdx = startIdx;
         durSec = Math.max(60, (Number($('customDurationInput').value) || 10) * 60);
         remSec = durSec; isPlaying = true; isPaused = false;
+        let countedThisSession = false;
         const hzTrack = HZ_TRACKS.find((x) => x.id === state.hz.activeId);
         if (hzTrack && hzTrack.freq > 0) HzEngine.start(hzTrack.freq, state.hz.volume);
         pTimer = setInterval(() => {
           if (!isPlaying || isPaused) return;
+          if (!countedThisSession && (durSec - remSec) >= 60) {
+            countedThisSession = true;
+            recordPracticeSession(false);
+          }
           if (--remSec <= 0) stopPlayer(); else syncPlayerUI();
         }, 1000);
-        recordPracticeSession();
         speakLine();
         showToast(`Đang phát "${mf.title}"`);
       }
@@ -1981,26 +1985,77 @@ function recordPracticeSession(isCheckInBtn = false) {
         const m = url.match(reg);
         return m ? m[1] : '';
       }
+let ytPlayer = null;
+      let ytReady = false;
+      let ytPlaying = false;
+      let pendingYtId = '';
+
+      const ytApiScript = document.createElement('script');
+      ytApiScript.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(ytApiScript);
+
+      window.onYouTubeIframeAPIReady = function () {
+        ytReady = true;
+        if (pendingYtId) mountYtPlayer(pendingYtId);
+      };
+
+      function mountYtPlayer(vidId) {
+        pendingYtId = vidId;
+        if (!ytReady || !window.YT || !window.YT.Player) return;
+
+        if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+          ytPlayer.loadVideoById({ videoId: vidId });
+          return;
+        }
+
+        ytPlayer = new window.YT.Player('ytApiMount', {
+          height: '1',
+          width: '1',
+          videoId: vidId,
+          playerVars: { autoplay: 0, loop: 1, playlist: vidId, playsinline: 1 },
+          events: {
+            onStateChange: (e) => {
+              ytPlaying = (e.data === window.YT.PlayerState.PLAYING);
+              $('btnYtPlayToggle').textContent = ytPlaying ? '⏸ Tạm dừng' : '▶ Phát';
+              $('ytStatusText').textContent = ytPlaying
+                ? 'Đang phát nhạc YouTube nền'
+                : 'Đã gắn link · Bấm nút Phát bên cạnh';
+            }
+          }
+        });
+      }
 
       function renderYtPlayer() {
         const vidId = extractYouTubeId(state.ytUrl);
         $('ytUrlInput').value = state.ytUrl || '';
         if (vidId) {
-          $('ytPlayerWrap').style.display = 'block';
-          $('ytIframe').src = `https://www.youtube.com/embed/${vidId}?autoplay=0&loop=1&playlist=${vidId}`;
-          $('ytStatusText').textContent = 'Đã gắn link · Bấm Play trên khung dưới để nghe nền';
+          $('btnYtPlayToggle').style.display = 'inline-flex';
           $('btnToggleYtInput').textContent = 'Đổi link';
           $('btnClearYt').style.display = 'inline-flex';
           $('ytInputRow').style.display = 'none';
+          $('ytStatusText').textContent = 'Đã gắn link · Bấm nút Phát bên cạnh';
+          mountYtPlayer(vidId);
         } else {
-          $('ytPlayerWrap').style.display = 'none';
-          $('ytIframe').src = '';
-          $('ytStatusText').textContent = 'Chưa gắn link (đang dùng sóng Hz mặc định)';
-          $('btnToggleYtInput').textContent = '＋ Gắn link';
+          $('btnYtPlayToggle').style.display = 'none';
           $('btnClearYt').style.display = 'none';
+          $('btnToggleYtInput').textContent = '＋ Gắn link';
+          $('ytStatusText').textContent = 'Chưa gắn link (đang dùng sóng Hz mặc định)';
+          if (ytPlayer && typeof ytPlayer.stopVideo === 'function') ytPlayer.stopVideo();
+          ytPlaying = false;
         }
       }
 
+      $('btnYtPlayToggle').onclick = () => {
+        if (!ytPlayer) return;
+        if (ytPlaying) {
+          ytPlayer.pauseVideo();
+        } else {
+          state.hz.activeId = 'none';
+          HzEngine.stop();
+          renderHzGrid();
+          ytPlayer.playVideo();
+        }
+      };
       $('btnToggleYtInput').onclick = () => {
         const row = $('ytInputRow');
         const opening = row.style.display === 'none';
